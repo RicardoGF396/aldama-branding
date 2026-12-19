@@ -1,0 +1,59 @@
+---
+/**
+ * Plantilla de las imágenes para compartir (1200 × 630).
+ * Solo existe en desarrollo: `npm run og` la fotografía con Chrome y guarda
+ * los PNG en public/og/. No se publica en el sitio.
+ */
+import { getCollection } from "astro:content";
+import DitherCanvas from "../../components/DitherCanvas.tsx";
+import Logo from "../../components/brand/Logo.astro";
+import { brand } from "../../data/brand";
+import "../../styles/global.css";
+
+export async function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  const entries = (await getCollection("guide")).sort((a, b) => a.data.order - b.data.order);
+  return [
+    { params: { slug: "portada" }, props: { title: "Guía de marca", seed: entries[0].id, number: null } },
+    ...entries.map((e) => ({
+      params: { slug: e.id },
+      props: { title: e.data.title, seed: e.id, number: String(e.data.order).padStart(2, "0") },
+    })),
+  ];
+}
+
+const { title, seed, number } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Inter:wght@500&display=swap" />
+    <style>
+      astro-dev-toolbar { display: none !important; }
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #2d0820; }
+    </style>
+  </head>
+  <body>
+    <div class="relative h-[630px] w-[1200px] overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <DitherCanvas client:load seed={seed} calmCorner={false} still />
+        <div class="hero-overlay absolute inset-0"></div>
+      </div>
+      <div class="absolute inset-x-16 top-14 z-10 flex items-start justify-between">
+        <Logo variant="isotipo" class="h-14 w-auto text-papel" />
+        <p class="label-brand !text-[16px] text-papel/85">{brand.legalName} · {brand.tagline}</p>
+      </div>
+      <div class="absolute inset-x-16 bottom-14 z-10 flex items-end justify-between gap-10">
+        <h1 class="font-display text-[132px] leading-[0.95] font-medium tracking-[-0.02em] text-papel">{title}</h1>
+        {number && <p class="pb-3 font-sans text-[22px] font-medium text-papel/70 tabular-nums">{number}</p>}
+      </div>
+    </div>
+    <script is:inline>
+      // La barra de desarrollo de Astro no debe salir en la imagen.
+      new MutationObserver(() => document.querySelector("astro-dev-toolbar")?.remove()).observe(document.documentElement, { childList: true, subtree: true });
+    </script>
+  </body>
+</html>
