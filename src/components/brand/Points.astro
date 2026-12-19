@@ -1,0 +1,21 @@
+---
+/** Lista numerada de ideas, con título y descripción. */
+interface Props {
+  items: { title: string; body?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="flex flex-col">
+  {
+    items.map((item, i) => (
+      <div class="grid grid-cols-[2.25rem_1fr] border-t border-line py-5">
+        <span class="pt-[6px] text-[13px] tabular-nums text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+        <div>
+          <p class="font-display text-[22px] leading-tight font-medium tracking-[-0.02em] text-ink">{item.title}</p>
+          {item.body && <p class="mt-1.5 max-w-[34em] text-[15px] text-ink-2">{item.body}</p>}
+        </div>
+      </div>
+    ))
+  }
+</div>

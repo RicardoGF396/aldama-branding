@@ -1,0 +1,88 @@
+---
+title: Iconografía
+intro: Phosphor Icons. Limpios, redondeados y amigables.
+order: 9
+---
+
+import IconLibrary from "../../components/brand/IconLibrary.tsx";
+import IconGrid from "../../components/brand/IconGrid.astro";
+import IconStyles from "../../components/brand/IconStyles.astro";
+import IconPrinciples from "../../components/brand/IconPrinciples.astro";
+import IconSizes from "../../components/brand/IconSizes.astro";
+import Rules from "../../components/brand/Rules.astro";
+
+Nuestros iconos son el contrapeso del dither: limpios, redondeados y amigables.
+Mientras las ilustraciones juegan con pixeles, los iconos hacen la interfaz cálida y
+fácil de usar. Etiquetan las cosas y nunca reemplazan a las palabras que acompañan.
+
+## Biblioteca
+
+Usamos [Phosphor Icons](https://phosphoricons.com), una biblioteca gratuita con más
+de 1,200 iconos de trazos y esquinas redondeadas. Tiene licencia MIT: se puede usar
+en proyectos comerciales y de clientes, siempre que se conserve su aviso de licencia
+en el código. Todos los iconos de Aldama salen de Phosphor; no se mezclan con otras
+bibliotecas.
+
+<IconLibrary client:visible />
+
+## Retícula
+
+Phosphor dibuja cada icono en la misma retícula de 256 × 256, con un trazo parejo y
+puntas redondas. Por eso todos se ven de la misma familia. No dibujes iconos propios
+fuera de esa retícula.
+
+<IconGrid />
+
+## Estilos
+
+- **Regular:** el estilo principal. Para interfaces, web, formularios, menús y
+  documentos. Su trazo acompaña bien el grosor de Inter.
+- **Duotone:** para marketing, presentaciones y redes. La línea va en ciruela y el
+  relleno en durazno o rosa, al 20% de opacidad. Es el estilo que hace que un icono
+  se sienta de Aldama.
+- **Fill:** solo para estados activos, como la pestaña seleccionada en un menú.
+
+No usamos Thin, Light ni Bold: Thin y Light se pierden en tamaños chicos, y Bold se
+siente pesado junto a Inter.
+
+<IconStyles />
+
+## Principios
+
+Cuatro reglas recorren todo el set. Cada icono nuevo tiene que cumplirlas para
+sentirse parte de la familia.
+
+<IconPrinciples />
+
+## Tamaños
+
+Usa solo estos cinco tamaños. Junto a texto, el icono mide igual o un poco más que
+la altura de las mayúsculas y va centrado verticalmente con la línea. El espacio
+entre icono y texto mide la mitad del tamaño del icono: 8 px para uno de 16 px, y
+12 px para uno de 24 px.
+
+<IconSizes />
+
+## Sí y no
+
+Lo que mantiene a cada icono dentro de la familia.
+
+<Rules
+  items={[
+    {
+      label: "Estilo",
+      do: "Regular o Duotone, de Phosphor, en color plano, a su escala original.",
+      dont: "Mezclar estilos o bibliotecas, o dibujar iconos fuera de su retícula.",
+    },
+    {
+      label: "Efectos",
+      do: "El icono tal cual, en un color de la paleta.",
+      dont: "Sombras, degradados, contornos, dither o pixelado.",
+    },
+    {
+      label: "Acciones",
+      do: "Acompaña los iconos con palabras.",
+      dont: "Iconos solos para acciones importantes, como pagar, enviar o borrar.",
+    },
+  ]}
+/>

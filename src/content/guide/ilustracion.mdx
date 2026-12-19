@@ -1,0 +1,84 @@
+---
+title: Ilustración
+intro: Naturaleza y pixel en la misma imagen. Tres técnicas, una por pieza.
+order: 8
+---
+
+import DitherPairs from "../../components/brand/DitherPairs.astro";
+import Rules from "../../components/brand/Rules.astro";
+
+No dibujamos objetos. Nuestras ilustraciones mezclan dos materiales: la naturaleza,
+que viene de nuestra fotografía, y lo digital, que viene de la tipografía y del
+pixel de nuestro isotipo. Hay tres técnicas y cada pieza usa solo una.
+
+## Técnicas
+
+### Dither
+
+Una foto de naturaleza —un paisaje, una hoja, el agua— convertida en pixeles
+cuadrados con un efecto de tramado. De lejos se ve el paisaje; de cerca, la retícula
+digital.
+
+### Palabra
+
+Una o dos palabras de Newsreader a tamaño enorme, recortadas por el borde del
+formato. Por dentro, la letra se llena con una foto de naturaleza o con dither.
+
+### Caracteres
+
+Una forma natural —una montaña, una hoja, una ola— dibujada con caracteres de Inter
+(puntos, signos y números) en una retícula fija, como si fuera código.
+
+## Reglas del dither
+
+- Cada pixel es un cuadrado de un solo color plano de la paleta. La mezcla entre
+  colores sale de qué tan juntos están los pixeles, nunca de un degradado.
+- Usa dos colores, o el recorrido completo de la paleta: ciruela, vino, brasa, rosa
+  y durazno, en ese orden.
+- Usa tramado ordenado (patrón Bayer) para que se vea la retícula. El tramado difuso
+  (Floyd-Steinberg) solo para texturas de cerca, como hojas o piedra.
+- Todos los pixeles de una pieza miden lo mismo. Empieza en 1% del lado más corto
+  del formato y nunca bajes de 4 px en pantalla, porque se vuelve ruido.
+- Parte siempre de una foto que ya pase las reglas de [Fotografía](/fotografia).
+- En web, el dither puede vivir como shader y moverse con el scroll o el cursor. El
+  movimiento es lento y sutil: la imagen respira, no parpadea.
+
+## Combinaciones de dither
+
+Estas son las únicas permitidas.
+
+<DitherPairs />
+
+## Composición
+
+- Las ilustraciones van a sangre, en su propio bloque, grandes y recortadas por el
+  borde del formato.
+- El logotipo completo va sobre un color sólido junto a la ilustración, o sobre una
+  zona tranquila donde el dither se vuelve un solo color. Nunca encima de los
+  pixeles.
+- El isotipo solo, pequeño y en papel, sí puede ir encima del dither, siempre con
+  el overlay negro debajo, en una esquina y dentro del margen.
+- Los titulares sí pueden ir encima del dither, siempre con un overlay negro que
+  les dé contraste: negro al 20% sobre toda la ilustración, más un degradado que
+  sube hasta 55% en la zona del texto. El titular va en papel, a 48 px o más.
+  El texto de lectura nunca va sobre el dither.
+- Una ilustración por pieza.
+
+## Sí y no
+
+Las decisiones más comunes al hacer una ilustración, con la buena al lado de la mala.
+
+<Rules
+  items={[
+    { label: "Técnica", do: "Una sola técnica por pieza.", dont: "Mezclar dither, palabra y caracteres en la misma." },
+    { label: "Color", do: "Solo colores de la paleta.", dont: "Dither en escala de grises o en colores fuera de ella." },
+    { label: "Pixel", do: "El mismo tamaño de pixel en toda la pieza.", dont: "Combinar pixeles grandes y chicos." },
+    {
+      label: "Titulares",
+      do: "Titulares en papel sobre el dither, con el overlay negro debajo.",
+      dont: "Titulares sobre el dither sin overlay, o texto de lectura encima de los pixeles.",
+    },
+    { label: "Dónde va", do: "Dither en imágenes y en palabras de 48 px o más.", dont: "Dither en el logotipo o en texto de lectura." },
+    { label: "Tema", do: "Naturaleza.", dont: "Circuitos, robots, candados o código verde." },
+  ]}
+/>

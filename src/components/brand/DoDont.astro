@@ -1,0 +1,24 @@
+---
+import { CheckCircle, XCircle } from "@phosphor-icons/react/ssr";
+
+interface Props {
+  do: string;
+  dont: string;
+}
+const { do: doText, dont } = Astro.props;
+---
+
+<div class="grid gap-px overflow-hidden rounded-xl bg-line ring-1 ring-line sm:grid-cols-2">
+  <div class="bg-ciruela p-5">
+    <p class="label-brand flex items-center gap-1.5 text-ink">
+      <CheckCircle size={16} weight="fill" className="text-rosa" /> Sí
+    </p>
+    <p class="mt-2 text-[15px] text-ink-2">{doText}</p>
+  </div>
+  <div class="bg-ciruela p-5">
+    <p class="label-brand flex items-center gap-1.5 text-ink">
+      <XCircle size={16} weight="fill" className="text-brasa" /> No
+    </p>
+    <p class="mt-2 text-[15px] text-ink-2">{dont}</p>
+  </div>
+</div>

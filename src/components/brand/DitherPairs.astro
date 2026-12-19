@@ -1,0 +1,17 @@
+---
+import { ditherPairs } from "../../data/brand";
+import DitherCanvas from "../DitherCanvas.tsx";
+---
+
+<div class="grid grid-cols-2 gap-3 md:grid-cols-3">
+  {
+    ditherPairs.map((pair) => (
+      <figure>
+        <div class="aspect-[4/3] overflow-hidden rounded-xl ring-1 ring-line" style={`background:${pair.bg}`}>
+          <DitherCanvas client:visible seed={pair.label} ramp={[pair.bg, pair.fg]} calmCorner={false} still />
+        </div>
+        <figcaption class="mt-2 text-[12px] text-ink-2">{pair.label}</figcaption>
+      </figure>
+    ))
+  }
+</div>

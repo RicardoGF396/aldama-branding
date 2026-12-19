@@ -1,0 +1,73 @@
+---
+title: Layout
+intro: Una sola retícula de seis columnas, de un post a un espectacular.
+order: 6
+---
+
+import LayoutDemo from "../../components/brand/LayoutDemo.astro";
+import Rules from "../../components/brand/Rules.astro";
+
+Todas las piezas de Aldama se construyen sobre la misma retícula de seis columnas,
+desde un post hasta una presentación o un espectacular. El isotipo va pequeño arriba
+a la izquierda, el logotipo o el titular va grande abajo, y el centro se queda
+abierto. Ese espacio vacío también es diseño.
+
+## Retícula
+
+- Seis columnas en todos los formatos.
+- **Margen estándar**, para piezas con titular: 6% del lado más corto del formato.
+- **Margen ajustado**, para piezas con solo logotipo e imagen: 2% del lado más
+  corto. En una hoja carta son unos 12 pt.
+- El espacio entre columnas mide lo mismo que el margen.
+- El isotipo mide aproximadamente 1/7 del lado más corto del formato.
+
+<LayoutDemo variant="grid" />
+
+## Composiciones
+
+### De logotipo
+
+El isotipo ocupa una columna, arriba a la izquierda, sobre el margen. El logotipo
+cruza todo el ancho entre márgenes y se apoya en el margen inferior. Una foto puede
+llenar todo el formato o solo la mitad superior.
+
+### Con fotografía, en formatos horizontales
+
+La foto llena el lado izquierdo de borde a borde. El texto va al lado, sobre
+ciruela, dentro del margen de 6%. El titular empieza arriba a la izquierda, el
+subtítulo se apoya en el margen inferior y el isotipo va abajo a la derecha.
+
+### Centrada
+
+La misma estructura, alineada al centro. La foto llena la mitad izquierda y, en la
+mitad ciruela, el titular, el subtítulo y el isotipo se apilan centrados entre los
+márgenes. Solo para mensajes de una o dos líneas.
+
+Estas composiciones sirven para pantallas, presentaciones, redes, carteles y
+señalética. Cada pieza empieza en la retícula y se termina a ojo.
+
+<LayoutDemo variant="examples" />
+
+## Sí y no
+
+Reglas que mantienen cada pieza sobre la retícula.
+
+<Rules
+  items={[
+    {
+      label: "Alineación",
+      do: "Empieza y termina textos e imágenes sobre las líneas de las columnas.",
+      dont: "Acomodar las cosas a ojo.",
+    },
+    {
+      label: "Espacio",
+      do: "Deja abierto el centro del formato.",
+      dont: "Llenar la página solo porque hay espacio.",
+    },
+    {
+      label: "Detalles",
+      do: "Los datos de contacto y las etiquetas van pequeños, en Inter Medium y mayúsculas.",
+      dont: "Datos o etiquetas tan grandes como el titular.",
+    },
+  ]}
+/>

@@ -1,0 +1,43 @@
+---
+import { nav, navIndex } from "../data/nav";
+import { ArrowLeft, ArrowRight } from "@phosphor-icons/react/ssr";
+
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+const i = navIndex(current);
+const prev = i > 0 ? nav[i - 1] : null;
+const next = i >= 0 && i < nav.length - 1 ? nav[i + 1] : null;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<nav class="grid border-t border-line sm:grid-cols-2" aria-label="Paginación">
+  {
+    prev ? (
+      <a href={`/${prev.slug}`} class="group flex flex-col gap-6 p-6 transition-colors hover:bg-papel/[0.03] md:p-10">
+        <span class="flex items-center gap-2 text-[13px] text-ink-3">
+          <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" />
+          {pad(i)}
+        </span>
+        <span class="font-display text-[32px] leading-tight font-medium tracking-[-0.02em]">{prev.title}</span>
+      </a>
+    ) : (
+      <span />
+    )
+  }
+  {
+    next && (
+      <a
+        href={`/${next.slug}`}
+        class="group flex flex-col items-end gap-6 border-line p-6 text-right transition-colors hover:bg-papel/[0.03] sm:border-l md:p-10"
+      >
+        <span class="flex items-center gap-2 text-[13px] text-ink-3">
+          {pad(i + 2)}
+          <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+        <span class="font-display text-[32px] leading-tight font-medium tracking-[-0.02em]">{next.title}</span>
+      </a>
+    )
+  }
+</nav>

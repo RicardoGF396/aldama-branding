@@ -1,0 +1,22 @@
+---
+import Logo from "./Logo.astro";
+/**
+ * Área libre: la mitad de la altura del logotipo a cada lado.
+ * El recuadro punteado marca el área; nada entra ahí.
+ */
+---
+
+<div class="grid gap-3 md:grid-cols-2">
+  <div class="grid min-h-[320px] place-items-center rounded-xl bg-rail p-10 ring-1 ring-line">
+    <div class="relative p-[calc(var(--h)/2)] [--h:56px]">
+      <div class="pointer-events-none absolute inset-0 border border-dashed border-brasa/70 bg-brasa/[0.06]"></div>
+      <Logo class="relative h-[var(--h)] w-auto text-papel" />
+    </div>
+  </div>
+  <div class="grid min-h-[320px] place-items-center rounded-xl bg-papel p-10">
+    <div class="relative p-[calc(var(--h)/2)] [--h:96px]">
+      <div class="pointer-events-none absolute inset-0 border border-dashed border-brasa bg-brasa/[0.06]"></div>
+      <Logo variant="isotipo" class="relative h-[var(--h)] w-auto text-ciruela" />
+    </div>
+  </div>
+</div>

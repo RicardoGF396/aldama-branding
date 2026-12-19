@@ -1,0 +1,90 @@
+---
+title: Tipografía
+intro: Dos familias con trabajos distintos.
+order: 5
+---
+
+import Specimen from "../../components/brand/Specimen.astro";
+import TypeTester from "../../components/brand/TypeTester.tsx";
+import Rules from "../../components/brand/Rules.astro";
+
+Newsreader pone la voz: títulos con carácter editorial que se sienten cuidados y
+premium. Inter hace el trabajo pesado: texto corrido, interfaces, botones y datos,
+legible a cualquier tamaño y en cualquier pantalla. Juntas dicen lo que somos:
+diseño con criterio y software que funciona.
+
+## Familias
+
+**Newsreader, para títulos.** Úsala en titulares, frases destacadas, citas y números
+grandes. Es variable y ajusta su diseño al tamaño, así que se ve bien tanto en un
+titular enorme como en una cita pequeña.
+
+**Inter, para todo lo demás.** Úsala en párrafos, interfaces, botones, menús,
+etiquetas, tablas y formularios.
+
+<Specimen part="faces" />
+
+## Pruébala
+
+Escribe lo que quieras con las fuentes de la marca. Cambia el tamaño y el peso para
+ver cómo se comportan, de un titular a una nota.
+
+<TypeTester client:visible />
+
+## Jerarquía
+
+Construye la jerarquía primero con el tamaño y después con el peso. Los titulares
+van grandes y en Newsreader; el texto, las etiquetas y los datos, en Inter. Usa solo
+estos niveles.
+
+<Specimen part="scale" />
+
+## Reglas de uso
+
+- Newsreader nunca va en texto corrido de más de tres líneas ni en tamaños menores
+  a 20 px.
+- Inter nunca va en titulares grandes: ese lugar es de Newsreader.
+- Alinea el texto a la izquierda. Centra solo títulos cortos.
+- Los párrafos miden entre 60 y 75 caracteres por línea.
+- Para resaltar una palabra dentro de un titular, usa la itálica de Newsreader, no
+  otro color ni negritas.
+- Las etiquetas en mayúsculas llevan Inter Medium a 12 px con +4% de espaciado.
+
+## Mal uso
+
+<Rules
+  items={[
+    {
+      label: "Peso",
+      do: "Pesos de 400 en adelante.",
+      dont: "Pesos ligeros en texto pequeño, o negritas en Newsreader.",
+    },
+    {
+      label: "Énfasis",
+      do: "La itálica de Newsreader para resaltar una palabra.",
+      dont: "Otro color, negritas o párrafos completos en mayúsculas.",
+    },
+    {
+      label: "Forma",
+      do: "Las letras tal como son, en los tamaños de la escala.",
+      dont: "Letras estiradas o inclinadas artificialmente.",
+    },
+    {
+      label: "Logotipo",
+      do: "Usa siempre los archivos del logotipo: es un dibujo.",
+      dont: "Escribir el logotipo con estas fuentes.",
+    },
+  ]}
+/>
+
+## Fuentes alternativas
+
+Si Newsreader o Inter no están disponibles (por ejemplo, en un correo o en una
+presentación de otra persona), usa **Georgia** en lugar de Newsreader y **Arial** en
+lugar de Inter.
+
+## Descarga
+
+Las dos son gratuitas en Google Fonts, con licencia de uso libre, incluso comercial:
+[Newsreader](https://fonts.google.com/specimen/Newsreader) e
+[Inter](https://fonts.google.com/specimen/Inter).

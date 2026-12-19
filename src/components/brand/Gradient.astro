@@ -1,0 +1,14 @@
+---
+import { gradient } from "../../data/brand";
+import CopyValue from "./CopyValue.tsx";
+---
+
+<figure>
+  <div class="h-72 w-full rounded-xl" style={`background:${gradient.css}`}></div>
+  <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-3">
+    <span class="tabular-nums">{gradient.stops.join("  →  ")}</span>
+    <CopyValue client:visible value={gradient.css} label="Copiar el degradado como CSS">
+      <span class="underline underline-offset-2 hover:text-ink">Copiar CSS</span>
+    </CopyValue>
+  </figcaption>
+</figure>

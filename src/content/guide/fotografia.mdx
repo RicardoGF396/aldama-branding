@@ -1,0 +1,94 @@
+---
+title: Fotografía
+intro: Naturaleza bañada en luz cálida, siempre en los tonos de la paleta.
+order: 7
+---
+
+import Points from "../../components/brand/Points.astro";
+import PhotoMoods from "../../components/brand/PhotoMoods.astro";
+import Rules from "../../components/brand/Rules.astro";
+import Note from "../../components/brand/Note.astro";
+
+Nuestras fotos muestran la naturaleza bañada en luz cálida: paisajes muy amplios o
+detalles muy cercanos, siempre en los tonos de la paleta. Es la mezcla de dos
+mundos: el paisaje de Guanajuato, de donde venimos, y la luz suave y brillante de un
+buen producto digital. Lo natural y lo tecnológico en la misma imagen.
+
+## Principios
+
+Toda foto nueva tiene que pasar estas tres pruebas.
+
+<Points
+  items={[
+    {
+      title: "Un color manda",
+      body: "Cada foto se inclina hacia un color de la paleta: durazno y brasa (amanecer y atardecer), rosa y vino (crepúsculo) o ciruela (noche y sombra).",
+    },
+    {
+      title: "Muy lejos o muy cerca",
+      body: "Horizontes amplios —sierras entre la bruma, campos de agave, cielos al atardecer o cielos estrellados— o texturas que llenan el cuadro —hojas, piedra, agua o corteza—. Nada a media distancia: ni personas ni objetos.",
+    },
+    {
+      title: "Espacio para el texto",
+      body: "Cada foto deja una zona tranquila, como el cielo o la bruma, para un titular o el logotipo.",
+    },
+  ]}
+/>
+
+## Estilo
+
+Las tres familias de color que debe seguir cada foto.
+
+<PhotoMoods />
+
+## Temas
+
+- **Paisaje:** la sierra de Guanajuato, el Bajío al amanecer, campos abiertos y
+  nubes bajas.
+- **Detalle:** plantas, agua, piedra y luz que se filtra entre las hojas.
+- **Personas:** solo retratos del equipo que llenen el cuadro, con la misma luz cálida.
+
+## Tratamiento
+
+| Aspecto | Cómo |
+| --- | --- |
+| Luz | Suave, con brillos difusos que se funden entre sí y sin bordes duros, como la luz de la mañana entre la neblina |
+| Color | Brillos en durazno, rosa y brasa; sombras en ciruela y vino. Los verdes se calientan hacia oliva y dorado |
+| Textura | Grano fino y parejo, nunca ruido pesado |
+| Contraste | Brillos claros que se desvanecen hacia el ciruela |
+| Recorte | 16:9 para pantallas y espectaculares; 4:5 o 9:16 para carteles y redes |
+
+## Sí y no
+
+Las decisiones más comunes al elegir o editar una foto, con la buena al lado de la
+mala.
+
+<Rules
+  items={[
+    {
+      label: "Tema",
+      do: "Naturaleza, luz y textura.",
+      dont: "Laptops, manos sobre teclados, código verde o gente sonriendo a la cámara en una oficina.",
+    },
+    {
+      label: "Color",
+      do: "Durazno, rosa, brasa, vino y ciruela.",
+      dont: "Azules fríos, verdes saturados o degradados arcoíris.",
+    },
+    {
+      label: "Texto",
+      do: "Texto en papel sobre la zona más oscura de la foto.",
+      dont: "Texto encima del brillo más fuerte.",
+    },
+    {
+      label: "Origen",
+      do: "Fotos propias, o de banco editadas con el tratamiento de la marca.",
+      dont: "Una foto de banco sin tratar.",
+    },
+  ]}
+/>
+
+<Note>
+  Falta la biblioteca de fotografía. Cuando exista, va en `public/brand/fotos/` y se
+  enlaza desde Recursos.
+</Note>

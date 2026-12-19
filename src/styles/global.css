@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Tokens de Aldama. La paleta es espejo de src/data/brand.ts.
+   La interfaz de la guía vive sobre ciruela: es el color que más trabaja.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-ciruela: #2d0820;
+  --color-papel: #f7f2ee;
+  --color-brasa: #ff5533;
+  --color-vino: #6a1440;
+  --color-rosa: #ff8fb5;
+  --color-durazno: #ffc39a;
+
+  /* Derivados de ciruela y papel, solo para la interfaz de esta guía */
+  --color-rail: #37142a; /* ciruela + 5% papel */
+  --color-panel: #3a1730; /* superficies */
+  --color-line: rgb(247 242 238 / 0.1);
+  --color-ink: #f7f2ee;
+  --color-ink-2: rgb(247 242 238 / 0.72);
+  --color-ink-3: rgb(247 242 238 / 0.48);
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Inter", Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+    background: var(--color-ciruela);
+  }
+
+  body {
+    background: var(--color-ciruela);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-brasa);
+    color: var(--color-ciruela);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brasa);
+    outline-offset: 2px;
+  }
+}
+
+/* Estilos de contenido en una capa: las utilidades de Tailwind les ganan. */
+@layer components {
+  /* Overlay negro para titulares sobre dither (regla de Ilustración). */
+  .hero-overlay {
+    background:
+      linear-gradient(to top, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.25) 45%, transparent 75%),
+      rgb(0 0 0 / 0.2);
+  }
+
+  /* Duotone de Phosphor: relleno durazno al 20%. */
+  .icon-duo [opacity] {
+    fill: var(--color-durazno);
+  }
+
+  /* Deslizadores de la marca */
+  .range-brand {
+    appearance: none;
+    height: 2px;
+    background: rgb(247 242 238 / 0.18);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .range-brand::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--color-papel);
+  }
+  .range-brand::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-papel);
+  }
+
+  /* Etiqueta de marca: Inter Medium 12 px, mayúsculas, +4% */
+  .label-brand {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* --- Aparición al hacer scroll ------------------------------------------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.9s var(--ease-brand),
+      transform 0.9s var(--ease-brand);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* --- Filas de contenido: título a la izquierda, contenido a la derecha ---- */
+  .g-row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-block: 76px;
+  }
+  .g-row > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .g-row > * + * {
+    margin-top: 16px;
+  }
+
+  .g-row > .g-label {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+  }
+  .g-row > .g-label + * {
+    margin-top: 16px;
+  }
+  .g-row > .g-wide {
+    margin-top: 48px;
+  }
+  .g-row > .g-wide + :not(.g-wide) {
+    margin-top: 48px;
+  }
+
+  /* Entrada de la página: texto grande, sin etiqueta */
+  .g-row.g-lead {
+    padding-bottom: 0;
+  }
+  .g-row.g-lead > p {
+    font-size: clamp(20px, 2vw, 24px);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    max-width: 34em;
+  }
+
+  @container page (min-width: 900px) {
+    .g-row > * {
+      grid-column: 7 / -1;
+    }
+    .g-row > .g-label {
+      grid-column: 1 / 6;
+      grid-row: 1;
+    }
+    .g-row > .g-label + * {
+      margin-top: 0;
+    }
+    .g-row > .g-label + .g-wide {
+      margin-top: 40px;
+    }
+    .g-row > .g-wide,
+    .g-row.g-lead > * {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* --- Tipografía dentro de las filas --------------------------------------- */
+  .g-row > p,
+  .g-row > ul > li,
+  .g-row > ol > li {
+    color: var(--color-ink-2);
+    font-size: 17px;
+    line-height: 1.5;
+    max-width: 36em;
+  }
+  .g-row > :not(.g-wide) strong {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+  .g-row > :not(.g-wide) em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.08em;
+  }
+  .g-row > :not(.g-wide) a,
+  .g-row td a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgb(247 242 238 / 0.3);
+    transition: text-decoration-color 0.25s var(--ease-brand);
+  }
+  .g-row > :not(.g-wide) a:hover,
+  .g-row td a:hover {
+    text-decoration-color: var(--color-brasa);
+  }
+  .g-row > ul,
+  .g-row > ol {
+    padding-left: 0;
+    list-style: none;
+  }
+  .g-row > ul > li,
+  .g-row > ol > li {
+    position: relative;
+    padding: 14px 0 14px 28px;
+    border-top: 1px solid var(--color-line);
+  }
+  .g-row > ul > li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 24px;
+    width: 6px;
+    height: 6px;
+    background: var(--color-brasa);
+  }
+  .g-row > ol {
+    counter-reset: item;
+  }
+  .g-row > ol > li {
+    counter-increment: item;
+  }
+  .g-row > ol > li::before {
+    content: counter(item, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 17px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink-3);
+  }
+  .g-row > h3 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    margin-top: 32px;
+  }
+  .g-row > :not(.g-wide) code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--color-line);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    color: var(--color-ink);
+  }
+
+  /* Tablas */
+  .g-row table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    text-align: left;
+  }
+  .g-row th {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+    padding: 0 16px 12px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .g-row td {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink-2);
+    vertical-align: top;
+  }
+  .g-row td:first-child {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

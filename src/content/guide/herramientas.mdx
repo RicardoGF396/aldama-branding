@@ -1,0 +1,54 @@
+---
+title: Herramientas
+intro: El generador de dither y lo que viene después.
+order: 11
+---
+
+import DitherMaker from "../../components/brand/DitherMaker.tsx";
+import Points from "../../components/brand/Points.astro";
+import Note from "../../components/brand/Note.astro";
+
+Herramientas para que cualquier persona del equipo, o cualquier agente de IA, cree
+piezas que respeten la marca sin abrir Photoshop ni escribir código. Cada una limita
+las opciones a lo que permite este manual.
+
+## Generador de dither
+
+Parte del degradado de la marca o de una imagen propia, elige una de las
+combinaciones aprobadas y descarga el dither al tamaño del formato. Revisa la
+composición con el logotipo en su bloque o con un titular y su overlay antes de
+descargar.
+
+<DitherMaker client:visible />
+
+<Note>
+  Falta: partir de la biblioteca de fotos (cuando exista) y descargar la versión
+  animada, en video corto (MP4) o como código del shader.
+</Note>
+
+## Cómo usarla
+
+Tres reglas mantienen el dither como nuestro.
+
+<Points
+  items={[
+    {
+      title: "Dos colores, de la lista",
+      body: "La herramienta solo ofrece las combinaciones aprobadas. No recolorees el resultado después.",
+    },
+    {
+      title: "Nunca debajo del logotipo completo",
+      body: "El dither llena su bloque de borde a borde; el logotipo va en un bloque sólido al lado, o en una zona donde el dither se vuelve un solo color. El isotipo pequeño en papel y un titular sí pueden ir encima, con el overlay negro de Ilustración.",
+    },
+    {
+      title: "Un dither por pieza",
+      body: "Un cartel, una diapositiva o una publicación usa un solo dither grande, sin mezclar combinaciones de color.",
+    },
+  ]}
+/>
+
+## Más adelante
+
+El sitio puede sumar otras herramientas con la misma lógica, como un generador de
+figuras hechas con caracteres de Inter, o una plantilla para publicaciones de redes.
+Todas deben limitar las opciones a lo que permite este manual.

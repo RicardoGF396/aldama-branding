@@ -1,0 +1,84 @@
+---
+/** Todos los archivos de la marca en una tabla, como en un gestor de archivos. */
+import { ArrowUpRight, DownloadSimple, FileText, ImageSquare, Palette, TextAa } from "@phosphor-icons/react/ssr";
+import Logo from "./Logo.astro";
+
+const rows = [
+  { name: "Logotipo", kind: "6 archivos · SVG", href: "/brand/aldama-logotipo.zip", icon: "logo", download: true },
+  { name: "Paleta de color", kind: "6 colores · CSS", href: "/brand/aldama-colores.css", icon: "palette", download: true },
+  { name: "Newsreader", kind: "Google Fonts", href: "https://fonts.google.com/specimen/Newsreader", icon: "type" },
+  { name: "Inter", kind: "Google Fonts", href: "https://fonts.google.com/specimen/Inter", icon: "type" },
+  { name: "Iconos", kind: "Phosphor · licencia MIT", href: "https://phosphoricons.com", icon: "icons" },
+  { name: "Fotografía", kind: "Pendiente", href: null, icon: "photo" },
+  { name: "Archivo de marca para IA", kind: "Markdown", href: "/brand.md", icon: "file", download: true },
+];
+---
+
+<div>
+  <div class="mb-4 flex justify-end">
+    <a
+      href="/brand/aldama-kit.zip"
+      download
+      class="inline-flex h-9 items-center gap-2 rounded-full bg-papel px-4 text-[13px] font-medium text-ciruela transition-opacity hover:opacity-90"
+    >
+      <DownloadSimple size={16} /> Descargar todo
+    </a>
+  </div>
+  <table class="resources w-full text-left text-[13px]">
+    <thead>
+      <tr class="text-[12px] text-ink-3">
+        <th class="py-2 font-normal">Nombre</th>
+        <th class="py-2 font-normal">Tipo</th>
+        <th class="w-10 py-2"><span class="sr-only">Acción</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => {
+          const external = row.href?.startsWith("http");
+          return (
+            <tr class="group border-t border-line">
+              <td class="py-3">
+                <span class="flex items-center gap-3 text-ink">
+                  <span class="grid size-8 shrink-0 place-items-center rounded-md bg-papel/[0.07] text-papel">
+                    {row.icon === "logo" && <Logo variant="isotipo" class="h-auto w-3.5" />}
+                    {row.icon === "palette" && <Palette size={16} />}
+                    {row.icon === "type" && <TextAa size={16} />}
+                    {row.icon === "icons" && <ImageSquare size={16} />}
+                    {row.icon === "photo" && <ImageSquare size={16} className="opacity-40" />}
+                    {row.icon === "file" && <FileText size={16} />}
+                  </span>
+                  {row.href ? (
+                    <a
+                      href={row.href}
+                      class="after:absolute after:inset-0 hover:underline"
+                      {...(external ? { target: "_blank", rel: "noreferrer" } : { download: row.download || undefined })}
+                    >
+                      {row.name}
+                    </a>
+                  ) : (
+                    <span class="text-ink-3">{row.name}</span>
+                  )}
+                </span>
+              </td>
+              <td class="py-3 text-ink-3">{row.kind}</td>
+              <td class="py-3 text-right text-ink-3 group-hover:text-ink">
+                {row.href && (external ? <ArrowUpRight size={16} className="ml-auto" /> : <DownloadSimple size={16} className="ml-auto" />)}
+              </td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .resources tbody tr {
+    position: relative;
+    transition: background-color 0.2s;
+  }
+  .resources tbody tr:hover {
+    background: rgb(247 242 238 / 0.04);
+  }
+</style>

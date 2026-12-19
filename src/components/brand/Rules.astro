@@ -1,0 +1,28 @@
+---
+/**
+ * Sí y no, lado a lado: cada regla con su etiqueta, el ejemplo correcto y el
+ * incorrecto tachado. Ocupa todo el ancho, en dos columnas.
+ */
+interface Props {
+  items: { label: string; do: string; dont: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="grid gap-x-10 gap-y-12 md:grid-cols-2">
+  {
+    items.map((item) => (
+      <div>
+        <p class="text-[13px] font-medium text-ink">{item.label}</p>
+        <div class="mt-4 border-l-2 border-rosa pl-4">
+          <p class="label-brand text-ink-3">Sí</p>
+          <p class="mt-1.5 text-[17px] leading-snug text-ink">{item.do}</p>
+        </div>
+        <div class="mt-5 border-l-2 border-line pl-4">
+          <p class="label-brand text-ink-3">No</p>
+          <p class="mt-1.5 text-[17px] leading-snug text-ink-3 line-through decoration-brasa/70">{item.dont}</p>
+        </div>
+      </div>
+    ))
+  }
+</div>

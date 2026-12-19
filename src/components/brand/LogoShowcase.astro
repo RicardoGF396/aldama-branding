@@ -1,0 +1,44 @@
+---
+import Logo from "./Logo.astro";
+import { DownloadSimple } from "@phosphor-icons/react/ssr";
+
+/** Las tres piezas del logotipo, con su descarga. */
+const pieces = [
+  { variant: "logo", name: "Logotipo principal", file: "aldama-logo", span: "md:col-span-2", h: "h-16 md:h-20" },
+  { variant: "isotipo", name: "Isotipo", file: "aldama-isotipo", span: "", h: "h-20" },
+  { variant: "wordmark", name: "Logotipo tipográfico", file: "aldama-wordmark", span: "", h: "h-12" },
+] as const;
+---
+
+<div class="grid gap-3 md:grid-cols-2">
+  {
+    pieces.map((piece, i) => (
+      <article
+        class:list={[
+          "flex min-h-[300px] flex-col justify-between rounded-xl p-6 ring-1 ring-line",
+          piece.span,
+          i === 1 ? "bg-papel text-ciruela" : "bg-rail text-papel",
+        ]}
+      >
+        <p class="text-[13px] font-medium">{piece.name}</p>
+        <div class="grid flex-1 place-items-center py-10">
+          <Logo variant={piece.variant} class={`${piece.h} w-auto max-w-full`} />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {["ciruela", "papel"].map((tone) => (
+            <a
+              href={`/brand/logo/${piece.file}-${tone}.svg`}
+              download
+              class:list={[
+                "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors",
+                i === 1 ? "bg-ciruela/10 hover:bg-ciruela/20" : "bg-line hover:bg-papel/15",
+              ]}
+            >
+              <DownloadSimple size={14} /> SVG {tone}
+            </a>
+          ))}
+        </div>
+      </article>
+    ))
+  }
+</div>

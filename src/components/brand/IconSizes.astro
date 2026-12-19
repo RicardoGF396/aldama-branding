@@ -1,0 +1,28 @@
+---
+/** Los cinco tamaños de icono y dónde va cada uno. */
+import { Storefront } from "@phosphor-icons/react/ssr";
+
+const sizes = [
+  { px: 16, where: "Junto a texto pequeño" },
+  { px: 20, where: "Botones y menús" },
+  { px: 24, where: "Estándar en interfaces" },
+  { px: 32, where: "Tarjetas y listas" },
+  { px: 48, where: "Presentaciones y marketing" },
+];
+---
+
+<div class="rounded-xl bg-rail px-6 py-12 ring-1 ring-line">
+  <div class="grid grid-cols-2 items-end gap-y-10 sm:grid-cols-5">
+    {
+      sizes.map((size) => (
+        <div class="flex flex-col items-center gap-3 text-center">
+          <Storefront size={size.px} className="text-papel" />
+          <div class="text-[12px]">
+            <p class="text-ink tabular-nums">{size.px} px</p>
+            <p class="text-ink-3">{size.where}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>

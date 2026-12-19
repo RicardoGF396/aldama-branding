@@ -1,0 +1,56 @@
+---
+title: Color
+intro: Una paleta cálida con un solo color que llama la atención.
+order: 4
+---
+
+import Palette from "../../components/brand/Palette.astro";
+import Proportion from "../../components/brand/Proportion.astro";
+import Combinations from "../../components/brand/Combinations.astro";
+import Gradient from "../../components/brand/Gradient.astro";
+
+Ciruela y papel hacen casi todo el trabajo: son los fondos, el texto y el logotipo.
+Brasa es el acento y aparece poco, para que se note cuando aparece. Vino, rosa y
+durazno acompañan y forman el degradado de la marca.
+
+## Paleta
+
+Toma los valores de estos recuadros; no los copies de una captura de pantalla.
+
+<Palette />
+
+## Proporción
+
+En una pieza típica: papel 50%, ciruela 30%, brasa 8%, vino 6%, rosa 3% y durazno 3%.
+Brasa nunca ocupa más de una décima parte de la pieza. Usa un solo fondo por pieza,
+no varios colores lado a lado.
+
+<Proportion />
+
+## Combinaciones
+
+<Combinations variant="ok" />
+
+## Degradado
+
+El degradado de la marca va de ciruela a vino, rosa y durazno. Úsalo en portadas,
+banners y fondos grandes. Nunca va dentro del logotipo ni detrás de texto pequeño.
+
+<Gradient />
+
+## Mal uso
+
+<Combinations variant="avoid" />
+
+- Rosa o durazno junto a papel, o entre ellos: casi no hay contraste.
+- Brasa junto a rosa o durazno: se pierden entre sí.
+- El logotipo en brasa, rosa, durazno o con el degradado: el logotipo solo va en
+  ciruela o papel.
+
+## Modos de color
+
+| Modo | Uso | Notas |
+| --- | --- | --- |
+| HEX / RGB | Pantalla | Los valores de la tabla de arriba |
+| CMYK | Impresión | Conversión de referencia: pide prueba de color antes de imprimir |
+| Pantone | Impresión especial | Por definir |

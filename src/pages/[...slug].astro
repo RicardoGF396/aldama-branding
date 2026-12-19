@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from "astro:content";
+import GuideLayout from "../layouts/GuideLayout.astro";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("guide")).filter(
+    (entry) => import.meta.env.DEV || !entry.data.draft,
+  );
+  entries.sort((a, b) => a.data.order - b.data.order);
+
+  // Índice de búsqueda: se arma en build, el island solo lo filtra.
+  const rendered = await Promise.all(
+    entries.map(async (entry) => ({ entry, ...(await render(entry)) })),
+  );
+
+  const searchIndex = rendered.map(({ entry, headings }) => ({
+    slug: entry.id,
+    title: entry.data.title,
+    summary: entry.data.intro,
+    headings: headings.filter((h) => h.depth === 2).map((h) => h.text),
+  }));
+
+  const paths = rendered.map(({ entry, Content, headings }) => ({
+    params: { slug: entry.id },
+    props: { entry, Content, headings, searchIndex },
+  }));
+
+  // La primera sección responde también en "/".
+  const first = rendered[0];
+  if (first) {
+    paths.push({
+      params: { slug: undefined as unknown as string },
+      props: {
+        entry: first.entry,
+        Content: first.Content,
+        headings: first.headings,
+        searchIndex,
+      },
+    });
+  }
+
+  return paths;
+}
+
+const { entry, Content, headings, searchIndex } = Astro.props;
+---
+
+<GuideLayout
+  cover={entry.data.order === 1}
+  title={entry.data.title}
+  intro={entry.data.intro}
+  slug={entry.id}
+  headings={headings}
+  searchIndex={searchIndex}
+>
+  <Content />
+</GuideLayout>

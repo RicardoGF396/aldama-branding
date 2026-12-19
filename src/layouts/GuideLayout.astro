@@ -1,0 +1,132 @@
+---
+import "../styles/global.css";
+import Sidebar from "../components/Sidebar.astro";
+import Hero from "../components/Hero.astro";
+import PageNav from "../components/PageNav.astro";
+import EssentialsDrawer from "../components/EssentialsDrawer.tsx";
+import Logo from "../components/brand/Logo.astro";
+import { brand, colors, typefaces } from "../data/brand";
+import { nav } from "../data/nav";
+import logoRaw from "../../public/brand/logo/aldama-logo-papel.svg?raw";
+import { List } from "@phosphor-icons/react/ssr";
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  title: string;
+  intro: string;
+  slug: string;
+  headings: MarkdownHeading[];
+  searchIndex: { slug: string; title: string; summary: string; headings: string[] }[];
+  /** Portada: hero a pantalla completa con "Guía de marca". */
+  cover?: boolean;
+}
+
+const { title, intro, slug, headings, searchIndex, cover = false } = Astro.props;
+const logoSvg = logoRaw.replace(/fill="#F7F2EE"/i, 'fill="currentColor"');
+const heroTitle = cover ? "Guía de<br/>marca" : title;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2D0820" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{cover ? `${brand.legalName} · ${brand.tagline}` : `${title} · ${brand.legalName}`}</title>
+    <meta name="description" content={intro} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-papel focus:px-3 focus:py-2 focus:text-ciruela"
+      >Saltar al contenido</a
+    >
+
+    <div class="flex min-h-dvh">
+      <Sidebar current={slug} headings={headings} searchIndex={searchIndex} />
+
+      <div class="min-w-0 flex-1">
+        {/* Barra móvil */}
+        <div class="sticky top-0 z-30 border-b border-line bg-rail/95 backdrop-blur lg:hidden">
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-3.5">
+              <span class="flex items-center gap-3">
+                <Logo variant="isotipo" class="h-4 w-auto text-papel" />
+                <span class="text-[14px] font-medium">{title}</span>
+              </span>
+              <List size={20} aria-hidden="true" />
+            </summary>
+            <nav class="max-h-[70dvh] overflow-y-auto px-5 pb-4">
+              {
+                nav.map((item, i) => (
+                  <a
+                    href={`/${item.slug}`}
+                    class:list={[
+                      "flex h-10 items-center text-[15px]",
+                      item.slug === slug ? "font-semibold text-ink" : "text-ink-3",
+                    ]}
+                  >
+                    <span class="w-[28px] text-[11px] tabular-nums opacity-70">{String(i + 1).padStart(2, "0")}</span>
+                    {item.title}
+                  </a>
+                ))
+              }
+            </nav>
+          </details>
+        </div>
+
+        <main id="contenido" class="[container-name:page] [container-type:inline-size]">
+          <Hero title={heroTitle} slug={slug} cover={cover} />
+
+          <div class="px-6 md:px-10">
+            <slot />
+          </div>
+
+          <PageNav current={slug} />
+
+          <footer class="flex flex-wrap items-end justify-between gap-6 border-t border-line px-6 py-10 md:px-10">
+            <Logo class="h-8 w-auto text-papel/90" />
+            <p class="text-[13px] text-ink-3">
+              {brand.legalName} · León, Guanajuato · <a href="/brand.md" class="underline underline-offset-2 hover:text-ink">brand.md</a>
+            </p>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <EssentialsDrawer
+      client:idle
+      colors={colors.map(({ name, hex }) => ({ name, hex }))}
+      typefaces={typefaces.map(({ name, role, url }) => ({ name, role, url }))}
+      logos={[
+        { label: "Logo ciruela", href: "/brand/logo/aldama-logo-ciruela.svg", dark: false },
+        { label: "Logo papel", href: "/brand/logo/aldama-logo-papel.svg", dark: true },
+        { label: "Isotipo ciruela", href: "/brand/logo/aldama-isotipo-ciruela.svg", dark: false },
+        { label: "Isotipo papel", href: "/brand/logo/aldama-isotipo-papel.svg", dark: true },
+      ]}
+      logoSvg={logoSvg}
+    />
+
+    <script>
+      // Aparición al hacer scroll: una vez, sin rebotes.
+      const items = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }),
+        { rootMargin: "0px 0px -8% 0px" },
+      );
+      items.forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

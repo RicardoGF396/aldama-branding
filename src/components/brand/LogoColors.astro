@@ -1,0 +1,26 @@
+---
+import Logo from "./Logo.astro";
+
+const ok = [
+  { label: "Ciruela sobre papel", bg: "#F7F2EE", fg: "#2D0820" },
+  { label: "Papel sobre ciruela", bg: "#2D0820", fg: "#F7F2EE" },
+  { label: "Ciruela sobre durazno", bg: "#FFC39A", fg: "#2D0820" },
+  { label: "Ciruela sobre rosa", bg: "#FF8FB5", fg: "#2D0820" },
+];
+---
+
+<div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+  {
+    ok.map((item) => (
+      <figure>
+        <div
+          class="grid aspect-[4/3] place-items-center rounded-xl p-6 ring-1 ring-line"
+          style={`background:${item.bg}; color:${item.fg}`}
+        >
+          <Logo class="h-auto w-full max-w-[180px]" />
+        </div>
+        <figcaption class="mt-2 text-[12px] text-ink-2">{item.label}</figcaption>
+      </figure>
+    ))
+  }
+</div>

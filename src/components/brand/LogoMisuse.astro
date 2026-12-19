@@ -1,0 +1,38 @@
+---
+/** Mal uso del logotipo, dibujado: cada tarjeta muestra el error tachado. */
+import Logo from "./Logo.astro";
+import DitherCanvas from "../DitherCanvas.tsx";
+
+const cases = [
+  { caption: "No lo estires", logo: "text-papel scale-x-[1.45]" },
+  { caption: "No lo gires", logo: "text-papel -rotate-12" },
+  { caption: "No le cambies el color", logo: "text-brasa" },
+  { caption: "No le añadas contornos", logo: "text-papel [&_path]:fill-transparent [&_path]:stroke-papel [&_path]:[stroke-width:2.5]" },
+  { caption: "No le añadas sombras ni efectos", logo: "text-papel [filter:drop-shadow(0_0_14px_#FF5533)_drop-shadow(6px_6px_0_#6A1440)]" },
+  { caption: "No lo pongas sobre una imagen con muchos elementos", logo: "relative text-papel", busy: true },
+];
+---
+
+<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    cases.map((item) => (
+      <figure>
+        <div class="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-rail ring-1 ring-line">
+          {item.busy && (
+            <div class="absolute inset-0">
+              <DitherCanvas client:visible seed="mal-uso" calmCorner={false} still />
+            </div>
+          )}
+          <div class="relative w-[56%]">
+            <Logo class={`h-auto w-full ${item.logo}`} />
+          </div>
+          {/* Línea que tacha el ejemplo */}
+          <svg class="pointer-events-none absolute inset-0 size-full" viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="14" y1="64" x2="86" y2="11" stroke="#FF5533" stroke-width="0.5" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+        <figcaption class="mt-2.5 text-[12px] text-ink-2">{item.caption}.</figcaption>
+      </figure>
+    ))
+  }
+</div>

@@ -1,0 +1,152 @@
+---
+/**
+ * La retícula y las composiciones de Layout, dibujadas con las piezas reales:
+ * dither de la marca, isotipo, logotipo y Newsreader.
+ *
+ * Medidas del manual: margen de 6% del lado más corto, seis columnas con
+ * espacio igual al margen, isotipo de ~1/7 del lado más corto. El logotipo
+ * nunca va sobre los pixeles: siempre en su bloque ciruela.
+ */
+import Logo from "./Logo.astro";
+import DitherCanvas from "../DitherCanvas.tsx";
+
+interface Props {
+  variant?: "grid" | "examples";
+}
+const { variant = "grid" } = Astro.props;
+
+const formats = [
+  { name: "Publicación 4:5", ratio: "4 / 5", fr: 0.8, seed: "layout-post" },
+  { name: "Historia 9:16", ratio: "9 / 16", fr: 0.5625, seed: "layout-story" },
+  { name: "Pantalla 16:9", ratio: "16 / 9", fr: 1.778, seed: "layout-screen" },
+];
+---
+
+{
+  variant === "grid" ? (
+    <div class="grid gap-3 md:grid-cols-[0.8fr_0.5625fr_1.778fr] md:items-end">
+      {formats.map((format) => (
+        <figure>
+          <div class="frame relative overflow-hidden rounded-lg bg-ciruela ring-1 ring-line" style={`aspect-ratio:${format.ratio}`}>
+            <div class="frame-art absolute inset-x-0">
+              <DitherCanvas client:visible seed={format.seed} calmCorner={false} still />
+            </div>
+            <Logo variant="isotipo" class="frame-iso absolute h-auto text-papel" />
+            <Logo class="frame-logo absolute h-auto text-papel" />
+            <div class="frame-cols pointer-events-none absolute grid grid-cols-6" aria-hidden="true">
+              {Array.from({ length: 6 }, () => <span class="bg-rosa/15 outline outline-1 outline-rosa/50" />)}
+            </div>
+          </div>
+          <figcaption class="mt-2.5 text-[12px] text-ink-2">{format.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  ) : (
+    <div class="grid gap-x-3 gap-y-8 md:grid-cols-2">
+      <figure>
+        <div class="frame relative grid grid-cols-2 grid-rows-1 overflow-hidden rounded-lg bg-ciruela ring-1 ring-line" style="aspect-ratio:16/9">
+          <div class="relative"><DitherCanvas client:visible seed="ejemplo-horizontal" calmCorner={false} still /></div>
+          <div class="frame-pad relative flex flex-col justify-between">
+            <p class="frame-title font-display font-medium text-papel">Tu idea, bien hecha.</p>
+            <div class="flex items-end justify-between gap-4">
+              <p class="frame-sub text-papel/70">Sitios, tiendas y software a la medida</p>
+              <Logo variant="isotipo" class="frame-iso-sm h-auto shrink-0 text-papel" />
+            </div>
+          </div>
+        </div>
+        <figcaption class="mt-2.5 text-[12px] text-ink-2">Con fotografía, horizontal. La imagen a sangre y el texto sobre ciruela.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="frame relative grid grid-cols-2 grid-rows-1 overflow-hidden rounded-lg bg-ciruela ring-1 ring-line" style="aspect-ratio:16/9">
+          <div class="relative"><DitherCanvas client:visible seed="ejemplo-centrada" ramp={["#6A1440", "#FF5533"]} calmCorner={false} still /></div>
+          <div class="frame-pad relative flex flex-col items-center justify-center text-center">
+            <p class="frame-title font-display font-medium text-papel">Medimos todo.</p>
+            <p class="frame-sub mt-[3cqmin] text-papel/70">Y lo hacemos mejor</p>
+            <Logo variant="isotipo" class="frame-iso-sm mt-[8cqmin] h-auto text-papel" />
+          </div>
+        </div>
+        <figcaption class="mt-2.5 text-[12px] text-ink-2">Centrada. Solo para mensajes de una o dos líneas.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="frame relative overflow-hidden rounded-lg bg-ciruela ring-1 ring-line" style="aspect-ratio:4/5">
+          <div class="frame-art absolute inset-x-0">
+            <DitherCanvas client:visible seed="ejemplo-logotipo" calmCorner={false} still />
+          </div>
+          <Logo variant="isotipo" class="frame-iso absolute h-auto text-papel" />
+          <Logo class="frame-logo absolute h-auto text-papel" />
+        </div>
+        <figcaption class="mt-2.5 text-[12px] text-ink-2">De logotipo. El isotipo arriba a la izquierda y el logotipo sobre el margen inferior, cada uno en su bloque sólido.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="frame relative overflow-hidden rounded-lg bg-ciruela ring-1 ring-line" style="aspect-ratio:4/5">
+          <div class="absolute inset-0 z-0">
+            <DitherCanvas client:visible seed="ejemplo-titular" calmCorner={false} still />
+            <div class="hero-overlay absolute inset-0 z-10" aria-hidden="true"></div>
+          </div>
+          <div class="frame-tile absolute z-10 grid place-items-center rounded-[1.2cqmin] bg-ciruela">
+            <Logo variant="isotipo" class="h-auto w-[62%] text-papel" />
+          </div>
+          <p class="frame-title frame-bottom absolute z-10 font-display font-medium text-papel">Todo se puede hacer mejor.</p>
+        </div>
+        <figcaption class="mt-2.5 text-[12px] text-ink-2">Titular sobre dither, con su overlay negro. El isotipo sigue en un bloque sólido.</figcaption>
+      </figure>
+    </div>
+  )
+}
+
+<style is:global>
+  .frame {
+    container-type: size;
+    --m: 6cqmin;
+    --iso: 14.3cqmin;
+  }
+  /* El dither va a sangre, entre el bloque del isotipo y el del logotipo. */
+  .frame-art {
+    top: calc(var(--m) * 2 + var(--iso));
+    bottom: calc(var(--m) * 2 + (100cqw - var(--m) * 2) * 0.1775);
+  }
+  .frame-iso {
+    left: var(--m);
+    top: var(--m);
+    width: var(--iso);
+  }
+  .frame-logo {
+    left: var(--m);
+    right: var(--m);
+    bottom: var(--m);
+    width: calc(100% - var(--m) * 2);
+  }
+  .frame-cols {
+    inset: var(--m);
+    column-gap: var(--m);
+  }
+  .frame-pad {
+    padding: var(--m);
+  }
+  .frame-title {
+    font-size: 9cqmin;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .frame-sub {
+    font-size: 3.4cqmin;
+  }
+  .frame-iso-sm {
+    width: 9cqmin;
+  }
+  .frame-tile {
+    left: var(--m);
+    top: var(--m);
+    width: var(--iso);
+    height: var(--iso);
+  }
+  .frame-bottom {
+    left: var(--m);
+    right: var(--m);
+    bottom: var(--m);
+    font-size: 11cqmin;
+  }
+</style>

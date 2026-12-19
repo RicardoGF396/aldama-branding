@@ -1,0 +1,113 @@
+---
+import { nav } from "../data/nav";
+import { brand } from "../data/brand";
+import Logo from "./brand/Logo.astro";
+import Search from "./Search.tsx";
+import { DownloadSimple } from "@phosphor-icons/react/ssr";
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  current: string;
+  headings: MarkdownHeading[];
+  searchIndex: { slug: string; title: string; summary: string; headings: string[] }[];
+}
+
+const { current, headings, searchIndex } = Astro.props;
+const onPage = headings.filter((h) => h.depth === 2);
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<aside
+  class="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col overflow-hidden bg-rail text-ink lg:flex"
+  aria-label="Navegación de la guía"
+>
+  <a href="/" class="flex items-center gap-3 px-5 pt-5 pb-4">
+    <span class="grid size-8 place-items-center">
+      <Logo variant="isotipo" class="h-[22px] w-auto text-papel" />
+    </span>
+    <span class="leading-tight">
+      <span class="block text-[14px] font-semibold tracking-[-0.015em]">{brand.legalName}</span>
+      <span class="block text-[12px] text-ink-3">{brand.tagline}</span>
+    </span>
+  </a>
+
+  <div class="px-4">
+    <Search client:idle index={searchIndex} />
+  </div>
+
+  <nav class="mt-3 flex-1 overflow-y-auto px-4 pb-6" data-sidebar-nav>
+    {
+      nav.map((item, i) => {
+        const active = item.slug === current;
+        return (
+          <div>
+            <a
+              href={`/${item.slug}`}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "flex h-9 items-center px-1 text-[14px] tracking-[-0.015em] transition-colors duration-300",
+                active ? "font-semibold text-ink" : "text-ink-3 hover:text-ink",
+              ]}
+            >
+              <span class="w-[26px] shrink-0 text-[11px] font-normal tabular-nums tracking-normal text-ink-3 opacity-70">
+                {pad(i + 1)}
+              </span>
+              {item.title}
+            </a>
+            {active && onPage.length > 0 && (
+              <div class="mb-1.5 ml-[26px]">
+                {onPage.map((h) => (
+                  <a
+                    href={`#${h.slug}`}
+                    data-toc={h.slug}
+                    class="block px-1 py-[5px] text-[13px] tracking-[-0.01em] text-ink/45 transition-colors duration-300 hover:text-ink"
+                  >
+                    {h.text}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })
+    }
+  </nav>
+
+  <div class="px-4 pb-4">
+    <a
+      href="/brand/aldama-kit.zip"
+      download
+      class="flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-papel/[0.07] text-[13px] font-medium transition-colors hover:bg-papel/[0.12]"
+    >
+      <DownloadSimple size={16} aria-hidden="true" />
+      Kit de marca
+    </a>
+    <p class="mt-3 px-1 text-[11px] text-ink-3">Actualizado {brand.updated}</p>
+  </div>
+</aside>
+
+<script>
+  // Resalta en el índice la sección que se está leyendo.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")].map((a) => [a.dataset.toc!, a]),
+  );
+  if (links.size) {
+    const setActive = (id: string) =>
+      links.forEach((a, key) => {
+        a.classList.toggle("text-ink", key === id);
+        a.classList.toggle("font-medium", key === id);
+        a.classList.toggle("text-ink/45", key !== id);
+      });
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: "0px 0px -70% 0px" },
+    );
+    links.forEach((_, id) => {
+      const target = document.getElementById(id);
+      if (target) io.observe(target);
+    });
+  }
+</script>

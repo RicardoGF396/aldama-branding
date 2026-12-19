@@ -1,0 +1,76 @@
+---
+import { typefaces, typeScale } from "../../data/brand";
+
+const display = (font: string) => (font === "Newsreader" ? "var(--font-display)" : "var(--font-sans)");
+const px = (size: string) => parseInt(size, 10);
+const tracking = (t: string) => `${parseFloat(t.replace("+", "")) / 100}em`;
+const weight = (w: string) => (w.startsWith("SemiBold") ? 600 : w.startsWith("Medium") ? 500 : 400);
+
+interface Props {
+  /** "faces": las dos familias. "scale": la jerarquía. */
+  part?: "faces" | "scale";
+}
+const { part = "faces" } = Astro.props;
+
+const samples: Record<string, string> = {
+  Display: "Tu idea, bien hecha",
+  Título: "Un titular que abre la página",
+  Subtítulo: "Un subtítulo que acompaña",
+  Encabezado: "Un encabezado para ordenar el contenido",
+  Cuerpo: "El cuerpo de texto es para leer. Frases cortas, a buen tamaño y con aire entre líneas.",
+  "Cuerpo chico": "Notas, descripciones y textos de apoyo.",
+  Etiqueta: "Platiquemos de tu proyecto",
+};
+---
+
+{
+  part === "faces" ? (
+  <div class="grid gap-3 md:grid-cols-2">
+  {
+    typefaces.map((face) => (
+      <article class="flex min-h-[380px] flex-col justify-between rounded-xl bg-rail p-6 ring-1 ring-line md:p-8">
+        <div class="flex items-start justify-between gap-4 text-[13px]">
+          <span class="font-medium text-ink">{face.name}</span>
+          <a href={face.url} target="_blank" rel="noreferrer" class="text-ink-3 underline underline-offset-2 hover:text-ink">
+            Google Fonts
+          </a>
+        </div>
+        <p class="my-8 text-[120px] leading-none tracking-[-0.02em] text-papel" style={`font-family:${face.stack}`}>
+          Aa
+        </p>
+        <div>
+          <p class="text-[22px] leading-snug text-papel" style={`font-family:${face.stack}`}>
+            {face.name === "Newsreader" ? (
+              <>Diseño con <em>criterio</em>.</>
+            ) : (
+              "Software que funciona."
+            )}
+          </p>
+          <p class="mt-3 text-[12px] text-ink-3">{face.weights} · Alternativa: {face.fallback}</p>
+        </div>
+      </article>
+    ))
+  }
+</div>
+  ) : (
+  <div class="flex flex-col">
+    {
+      typeScale.map((row) => (
+        <div class="grid grid-cols-1 items-baseline gap-3 border-t border-line py-7 md:grid-cols-[minmax(160px,1fr)_3fr] md:gap-8">
+          <div class="text-[12px] leading-relaxed text-ink-3 tabular-nums">
+            <p class="text-[13px] font-medium text-ink">{row.level}</p>
+            <p>{row.font} · {row.weight}</p>
+            <p>{row.size} · interlineado {row.line} · {row.tracking}</p>
+          </div>
+          <p
+            class="text-papel"
+            style={`font-family:${display(row.font)}; font-size:min(${px(row.size)}px, 9cqw); line-height:${row.line}; letter-spacing:${tracking(row.tracking)}; font-weight:${weight(row.weight)}; ${row.weight.includes("mayúsculas") ? "text-transform:uppercase;" : ""}`}
+          >
+            {samples[row.level] ?? row.level}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+  )
+}

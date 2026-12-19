@@ -1,0 +1,25 @@
+---
+/** Frases reales en tarjetas grandes, con la regla que muestra cada una. */
+interface Props {
+  items: { quote: string; title: string; body: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="grid gap-x-3 gap-y-8 md:grid-cols-2">
+  {
+    items.map((item) => (
+      <figure>
+        <blockquote class="flex aspect-[16/10] rounded-xl bg-rail p-6 ring-1 ring-line md:p-8">
+          <p class="font-display text-[clamp(24px,2.6cqw,36px)] leading-[1.15] font-medium tracking-[-0.02em] text-papel">
+            {item.quote}
+          </p>
+        </blockquote>
+        <figcaption class="mt-3">
+          <p class="text-[13px] font-medium text-ink">{item.title}</p>
+          <p class="mt-1 max-w-[34em] text-[13px] text-ink-3">{item.body}</p>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>
