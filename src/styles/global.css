@@ -307,3 +307,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* El canvas del hero aparece con un fundido sobre su póster ya dibujado. */
+.dither-fade { opacity: 0; transition: opacity 0.5s var(--ease-brand); }
+.dither-fade[data-ready] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .dither-fade { transition: none; } }

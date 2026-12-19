@@ -76,6 +76,7 @@ export default function DitherCanvas({
       const t = ((now - start) / 1000) * 0.08;
       paint(image, cols, rows, t, params, ramp, mask);
       ctx.putImageData(image, 0, 0);
+      canvas.dataset.ready = "";
     };
 
     const loop = (now: number) => {
