@@ -9,7 +9,7 @@ const normalize = (value: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
 
-export default function Search({ index }: { index: Entry[] }) {
+export default function Search({ index, shortcut = true }: { index: Entry[]; shortcut?: boolean }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -20,7 +20,7 @@ export default function Search({ index }: { index: Entry[] }) {
       const target = event.target as HTMLElement | null;
       const typing =
         target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
-      if (event.key === "/" && !typing) {
+      if (shortcut && event.key === "/" && !typing) {
         event.preventDefault();
         setOpen(true);
       }
@@ -28,7 +28,7 @@ export default function Search({ index }: { index: Entry[] }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [shortcut]);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -61,7 +61,7 @@ export default function Search({ index }: { index: Entry[] }) {
       >
         <MagnifyingGlass size={16} />
         <span className="flex-1">Buscar</span>
-        <kbd className="rounded border border-line px-1.5 text-[11px] font-sans">/</kbd>
+        {shortcut && <kbd className="rounded border border-line px-1.5 text-[11px] font-sans">/</kbd>}
       </button>
     );
   }

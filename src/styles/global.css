@@ -120,7 +120,11 @@
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 24px;
-    padding-block: 76px;
+    /* Móvil compacto, como Northmark: filas separadas por una línea. */
+    padding-block: 40px;
+  }
+  .g-row + .g-row {
+    border-top: 1px solid var(--color-line);
   }
   .g-row > * {
     grid-column: 1 / -1;
@@ -132,7 +136,7 @@
 
   .g-row > .g-label {
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 22px;
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -140,19 +144,16 @@
     margin: 0;
   }
   .g-row > .g-label + * {
-    margin-top: 16px;
+    margin-top: 12px;
   }
   .g-row > .g-wide {
-    margin-top: 48px;
+    margin-top: 28px;
   }
   .g-row > .g-wide + :not(.g-wide) {
-    margin-top: 48px;
+    margin-top: 28px;
   }
 
   /* Entrada de la página: texto grande, sin etiqueta */
-  .g-row.g-lead {
-    padding-bottom: 0;
-  }
   .g-row.g-lead > p {
     font-size: clamp(20px, 2vw, 24px);
     line-height: 1.4;
@@ -162,6 +163,16 @@
   }
 
   @container page (min-width: 900px) {
+    .g-row {
+      padding-block: 76px;
+    }
+    .g-row > .g-label {
+      font-size: 28px;
+    }
+    .g-row > .g-wide,
+    .g-row > .g-wide + :not(.g-wide) {
+      margin-top: 48px;
+    }
     .g-row > * {
       grid-column: 7 / -1;
     }

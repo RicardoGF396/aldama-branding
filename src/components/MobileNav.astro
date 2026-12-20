@@ -1,0 +1,201 @@
+---
+/**
+ * Menú en móvil y tablet, como Northmark: sin barra superior. Un botón
+ * flotante abajo a la derecha abre un panel desde la derecha con buscador y
+ * todas las secciones; cada una se despliega para mostrar sus subtítulos.
+ */
+import { nav } from "../data/nav";
+import { brand } from "../data/brand";
+import Logo from "./brand/Logo.astro";
+import Search from "./Search.tsx";
+import { CaretDown } from "@phosphor-icons/react/ssr";
+
+interface Props {
+  current: string;
+  outline: Record<string, { slug: string; text: string }[]>;
+  searchIndex: { slug: string; title: string; summary: string; headings: string[] }[];
+}
+
+const { current, outline, searchIndex } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<div class="lg:hidden" data-mnav>
+  <div
+    class="mnav-veil fixed inset-0 z-50 bg-ciruela/40 opacity-0 backdrop-blur-md transition-opacity duration-500"
+    data-mnav-veil
+    aria-hidden="true"
+  >
+  </div>
+
+  <aside
+    id="menu-movil"
+    class="mnav-panel fixed inset-y-0 right-0 z-50 flex w-[calc(100%-56px)] max-w-[420px] translate-x-full flex-col bg-rail text-ink shadow-2xl ring-1 ring-line"
+    aria-label="Navegación de la guía"
+    inert
+  >
+    <a href="/" class="flex items-center gap-2.5 px-6 pt-7 pb-5">
+      <Logo variant="isotipo" class="h-[18px] w-auto text-papel" />
+      <span class="text-[15px] font-medium tracking-[-0.015em]">{brand.legalName}</span>
+    </a>
+
+    <div class="px-5">
+      <div class="rounded-lg bg-papel/[0.06] px-2">
+        <Search client:idle index={searchIndex} shortcut={false} />
+      </div>
+    </div>
+
+    <nav class="mt-4 flex-1 overflow-y-auto px-6 pb-28">
+      {
+        nav.map((item, i) => {
+          const active = item.slug === current;
+          const subs = outline[item.slug] ?? [];
+          return (
+            <div class="mnav-item" data-open={active ? "" : undefined}>
+              <div class="flex items-center">
+                <a
+                  href={`/${item.slug}`}
+                  aria-current={active ? "page" : undefined}
+                  class:list={[
+                    "flex min-h-12 flex-1 items-center text-[20px] tracking-[-0.02em] transition-colors",
+                    active ? "text-ink" : "text-ink-2 hover:text-ink",
+                  ]}
+                >
+                  <span class="w-[32px] shrink-0 text-[12px] tracking-normal text-ink-3 tabular-nums">{pad(i + 1)}</span>
+                  {item.title}
+                </a>
+                {subs.length > 0 && (
+                  <button
+                    type="button"
+                    class="grid size-10 place-items-center text-ink-3 transition-colors hover:text-ink"
+                    aria-expanded={active ? "true" : "false"}
+                    aria-label={`Ver apartados de ${item.title}`}
+                    data-mnav-toggle
+                  >
+                    <CaretDown size={16} className="mnav-caret transition-transform duration-300" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+              {subs.length > 0 && (
+                <div class="mnav-subs grid">
+                  <div class="overflow-hidden">
+                    <div class="pb-2 pl-[32px]">
+                      {subs.map((h) => (
+                        <a
+                          href={`/${item.slug}#${h.slug}`}
+                          class="block py-2 text-[15px] tracking-[-0.01em] text-ink-2 transition-colors hover:text-ink"
+                          data-mnav-link
+                        >
+                          {h.text}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })
+      }
+    </nav>
+  </aside>
+
+  <button
+    type="button"
+    class="fixed right-5 bottom-5 z-[60] grid size-12 place-items-center rounded-xl bg-rail text-ink shadow-lg ring-1 ring-papel/15 transition-colors hover:bg-panel"
+    aria-controls="menu-movil"
+    aria-expanded="false"
+    aria-label="Abrir menú"
+    data-mnav-button
+  >
+    <svg class="mnav-icon-open" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <path d="M3 5h12M4.5 9h9M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+    </svg>
+    <svg class="mnav-icon-close" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .mnav-panel {
+    transition: translate 0.5s var(--ease-brand);
+  }
+  [data-mnav].is-open .mnav-panel {
+    translate: 0 0;
+  }
+  [data-mnav].is-open .mnav-veil {
+    opacity: 1;
+  }
+  [data-mnav]:not(.is-open) .mnav-veil {
+    pointer-events: none;
+  }
+  .mnav-icon-close,
+  [data-mnav].is-open .mnav-icon-open {
+    display: none;
+  }
+  [data-mnav].is-open .mnav-icon-close {
+    display: block;
+  }
+
+  /* Acordeón: anima la altura con grid-template-rows. */
+  .mnav-subs {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s var(--ease-brand);
+  }
+  .mnav-item[data-open] .mnav-subs {
+    grid-template-rows: 1fr;
+  }
+  .mnav-item[data-open] :global(.mnav-caret) {
+    transform: rotate(180deg);
+  }
+  .mnav-item:not([data-open]) .mnav-subs a {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mnav-panel,
+    .mnav-veil,
+    .mnav-subs {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-mnav]");
+  const panel = root?.querySelector<HTMLElement>(".mnav-panel");
+  const button = root?.querySelector<HTMLButtonElement>("[data-mnav-button]");
+
+  if (root && panel && button) {
+    const setOpen = (open: boolean) => {
+      root.classList.toggle("is-open", open);
+      panel.inert = !open;
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      document.documentElement.style.overflow = open ? "hidden" : "";
+    };
+
+    button.addEventListener("click", () => setOpen(!root.classList.contains("is-open")));
+    root.querySelector("[data-mnav-veil]")?.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+    // Un subtítulo de la página actual solo baja a su apartado: cierra el menú.
+    root.querySelectorAll<HTMLAnchorElement>("[data-mnav-link]").forEach((link) =>
+      link.addEventListener("click", () => {
+        if (link.pathname === location.pathname) setOpen(false);
+      }),
+    );
+    root.querySelectorAll<HTMLButtonElement>("[data-mnav-toggle]").forEach((toggle) =>
+      toggle.addEventListener("click", () => {
+        const item = toggle.closest<HTMLElement>(".mnav-item")!;
+        const open = !item.hasAttribute("data-open");
+        item.toggleAttribute("data-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      }),
+    );
+    // Al pasar a escritorio, el menú se cierra solo.
+    matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
+  }
+</script>

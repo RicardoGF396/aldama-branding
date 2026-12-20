@@ -7,14 +7,14 @@ import Logo from "./Logo.astro";
 ---
 
 <div class="grid gap-3 md:grid-cols-2">
-  <div class="grid min-h-[320px] place-items-center rounded-xl bg-rail p-10 ring-1 ring-line">
-    <div class="relative p-[calc(var(--h)/2)] [--h:56px]">
+  <div class="grid min-h-[260px] min-w-0 place-items-center rounded-xl bg-rail p-6 ring-1 ring-line sm:min-h-[320px] sm:p-10">
+    <div class="relative p-[calc(var(--h)/2)] [--h:40px] sm:[--h:56px]">
       <div class="pointer-events-none absolute inset-0 border border-dashed border-brasa/70 bg-brasa/[0.06]"></div>
       <Logo class="relative h-[var(--h)] w-auto text-papel" />
     </div>
   </div>
-  <div class="grid min-h-[320px] place-items-center rounded-xl bg-papel p-10">
-    <div class="relative p-[calc(var(--h)/2)] [--h:96px]">
+  <div class="grid min-h-[260px] min-w-0 place-items-center rounded-xl bg-papel p-6 sm:min-h-[320px] sm:p-10">
+    <div class="relative p-[calc(var(--h)/2)] [--h:72px] sm:[--h:96px]">
       <div class="pointer-events-none absolute inset-0 border border-dashed border-brasa bg-brasa/[0.06]"></div>
       <Logo variant="isotipo" class="relative h-[var(--h)] w-auto text-ciruela" />
     </div>

@@ -5,10 +5,10 @@ import Hero from "../components/Hero.astro";
 import PageNav from "../components/PageNav.astro";
 import EssentialsDrawer from "../components/EssentialsDrawer.tsx";
 import Logo from "../components/brand/Logo.astro";
+import MobileNav from "../components/MobileNav.astro";
 import { brand, colors, typefaces } from "../data/brand";
 import { nav } from "../data/nav";
 import logoRaw from "../../public/brand/logo/aldama-logo-papel.svg?raw";
-import { List } from "@phosphor-icons/react/ssr";
 import type { MarkdownHeading } from "astro";
 
 interface Props {
@@ -17,11 +17,12 @@ interface Props {
   slug: string;
   headings: MarkdownHeading[];
   searchIndex: { slug: string; title: string; summary: string; headings: string[] }[];
+  outline: Record<string, { slug: string; text: string }[]>;
   /** Portada: hero a pantalla completa con "Guía de marca". */
   cover?: boolean;
 }
 
-const { title, intro, slug, headings, searchIndex, cover = false } = Astro.props;
+const { title, intro, slug, headings, searchIndex, outline, cover = false } = Astro.props;
 const logoSvg = logoRaw.replace(/fill="#F7F2EE"/i, 'fill="currentColor"');
 const heroTitle = cover ? "Guía de<br/>marca" : title;
 
@@ -77,35 +78,6 @@ const ogAlt = cover ? `${brand.legalName}: guía de marca` : `${title}, guía de
       <Sidebar current={slug} headings={headings} searchIndex={searchIndex} />
 
       <div class="min-w-0 flex-1">
-        {/* Barra móvil */}
-        <div class="sticky top-0 z-30 border-b border-line bg-rail/95 backdrop-blur lg:hidden">
-          <details class="group">
-            <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-3.5">
-              <span class="flex items-center gap-3">
-                <Logo variant="isotipo" class="h-4 w-auto text-papel" />
-                <span class="text-[14px] font-medium">{title}</span>
-              </span>
-              <List size={20} aria-hidden="true" />
-            </summary>
-            <nav class="max-h-[70dvh] overflow-y-auto px-5 pb-4">
-              {
-                nav.map((item, i) => (
-                  <a
-                    href={`/${item.slug}`}
-                    class:list={[
-                      "flex h-10 items-center text-[15px]",
-                      item.slug === slug ? "font-semibold text-ink" : "text-ink-3",
-                    ]}
-                  >
-                    <span class="w-[28px] text-[11px] tabular-nums opacity-70">{String(i + 1).padStart(2, "0")}</span>
-                    {item.title}
-                  </a>
-                ))
-              }
-            </nav>
-          </details>
-        </div>
-
         <main id="contenido" class="[container-name:page] [container-type:inline-size]">
           <Hero title={heroTitle} slug={slug} cover={cover} />
 
@@ -124,6 +96,8 @@ const ogAlt = cover ? `${brand.legalName}: guía de marca` : `${title}, guía de
         </main>
       </div>
     </div>
+
+    <MobileNav current={slug} outline={outline} searchIndex={searchIndex} />
 
     <EssentialsDrawer
       client:idle

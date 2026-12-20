@@ -20,9 +20,17 @@ export async function getStaticPaths() {
     headings: headings.filter((h) => h.depth === 2).map((h) => h.text),
   }));
 
+  // Índice completo (secciones y sus subtítulos) para el menú móvil.
+  const outline = Object.fromEntries(
+    rendered.map(({ entry, headings }) => [
+      entry.id,
+      headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text })),
+    ]),
+  );
+
   const paths = rendered.map(({ entry, Content, headings }) => ({
     params: { slug: entry.id },
-    props: { entry, Content, headings, searchIndex },
+    props: { entry, Content, headings, searchIndex, outline },
   }));
 
   // La primera sección responde también en "/".
@@ -35,6 +43,7 @@ export async function getStaticPaths() {
         Content: first.Content,
         headings: first.headings,
         searchIndex,
+        outline,
       },
     });
   }
@@ -42,7 +51,7 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { entry, Content, headings, searchIndex } = Astro.props;
+const { entry, Content, headings, searchIndex, outline } = Astro.props;
 ---
 
 <GuideLayout
@@ -52,6 +61,7 @@ const { entry, Content, headings, searchIndex } = Astro.props;
   slug={entry.id}
   headings={headings}
   searchIndex={searchIndex}
+  outline={outline}
 >
   <Content />
 </GuideLayout>
