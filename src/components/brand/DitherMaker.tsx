@@ -178,14 +178,14 @@ export default function DitherMaker() {
 
   const control = "flex flex-col gap-1.5 text-[12px] text-ink-3";
   const select =
-    "h-9 rounded-lg bg-papel/[0.06] px-3 text-[13px] text-ink ring-1 ring-line outline-none focus:ring-papel/30 [&>option]:bg-ciruela";
+    "h-9 rounded-lg bg-papel/[0.06] px-3 text-[13px] text-ink ring-1 ring-line outline-none focus:ring-papel/30 [&>option]:bg-panel";
   const segmented = (active: boolean) =>
     `flex-1 rounded-md px-2.5 py-1.5 text-[12px] font-medium transition-colors ${active ? "bg-papel/[0.14] text-ink" : "text-ink-3 hover:text-ink"}`;
 
   return (
-    <div className="grid gap-3 rounded-xl bg-rail p-3 ring-1 ring-line lg:grid-cols-[1fr_300px]">
+    <div className="grid gap-3 rounded-xl bg-panel p-3 ring-1 ring-line lg:grid-cols-[1fr_300px]">
       {/* Vista previa */}
-      <div className="grid place-items-center rounded-lg bg-ciruela/60 p-4 md:p-8 lg:min-h-[320px]">
+      <div className="grid place-items-center rounded-lg bg-canvas p-4 md:p-8 lg:min-h-[320px]">
         <div
           className="relative w-full overflow-hidden"
           style={{ containerType: "size", aspectRatio: `${width} / ${height}`, maxHeight: "68vh", maxWidth: `calc(68vh * ${width / height})` }}
@@ -328,7 +328,7 @@ export default function DitherMaker() {
           <button
             type="button"
             onClick={downloadPng}
-            className="flex h-10 items-center justify-center gap-1.5 rounded-lg bg-papel text-[13px] font-medium text-ciruela hover:opacity-90"
+            className="flex h-10 items-center justify-center gap-1.5 rounded-lg bg-papel text-[13px] font-medium text-rail hover:opacity-90"
           >
             <DownloadSimple size={16} /> PNG
           </button>

@@ -67,7 +67,7 @@ export default function Search({ index, shortcut = true }: { index: Entry[]; sho
   }
 
   return (
-    <div className="rounded-lg bg-ciruela ring-1 ring-line">
+    <div className="rounded-lg bg-panel ring-1 ring-line">
       <input
         ref={inputRef}
         type="search"

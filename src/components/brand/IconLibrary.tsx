@@ -119,7 +119,7 @@ export default function IconLibrary() {
   };
 
   return (
-    <div className="rounded-xl bg-rail p-5 ring-1 ring-line md:p-8">
+    <div className="rounded-xl bg-panel p-5 ring-1 ring-line md:p-8">
       <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
         <label className="flex h-9 w-full items-center gap-2 rounded-full bg-papel/[0.06] px-3.5 text-[13px] text-ink-3 ring-1 ring-line focus-within:ring-papel/30 sm:w-72">
           <MagnifyingGlass size={15} aria-hidden="true" />

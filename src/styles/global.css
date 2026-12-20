@@ -2,7 +2,8 @@
 
 /* ---------------------------------------------------------------------------
    Tokens de Aldama. La paleta es espejo de src/data/brand.ts.
-   La interfaz de la guía vive sobre ciruela: es el color que más trabaja.
+   La interfaz de la guía usa los grises cálidos de la app de Claude en modo
+   oscuro; ciruela y el resto de la paleta quedan para el contenido de marca.
 --------------------------------------------------------------------------- */
 @theme {
   --color-ciruela: #2d0820;
@@ -12,13 +13,14 @@
   --color-rosa: #ff8fb5;
   --color-durazno: #ffc39a;
 
-  /* Derivados de ciruela y papel, solo para la interfaz de esta guía */
-  --color-rail: #37142a; /* ciruela + 5% papel */
-  --color-panel: #3a1730; /* superficies */
-  --color-line: rgb(247 242 238 / 0.1);
-  --color-ink: #f7f2ee;
-  --color-ink-2: rgb(247 242 238 / 0.72);
-  --color-ink-3: rgb(247 242 238 / 0.48);
+  /* Interfaz de esta guía: modo oscuro de la app de Claude */
+  --color-canvas: #262624; /* fondo de la página */
+  --color-rail: #1f1e1d; /* barra lateral y paneles laterales */
+  --color-panel: #30302e; /* tarjetas y superficies */
+  --color-line: rgb(222 220 209 / 0.15);
+  --color-ink: #faf9f5;
+  --color-ink-2: #c2c0b6;
+  --color-ink-3: #9c9a92;
 
   --font-display: "Newsreader", Georgia, serif;
   --font-sans: "Inter", Arial, system-ui, sans-serif;
@@ -31,11 +33,11 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 2rem;
-    background: var(--color-ciruela);
+    background: var(--color-canvas);
   }
 
   body {
-    background: var(--color-ciruela);
+    background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
@@ -47,7 +49,7 @@
 
   ::selection {
     background: var(--color-brasa);
-    color: var(--color-ciruela);
+    color: #1f1e1d;
   }
 
   :focus-visible {

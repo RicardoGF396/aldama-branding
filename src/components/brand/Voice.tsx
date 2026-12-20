@@ -29,7 +29,7 @@ export default function Voice() {
   const quality = QUALITIES[active];
 
   return (
-    <div className="rounded-xl bg-rail p-6 ring-1 ring-line md:p-10">
+    <div className="rounded-xl bg-panel p-6 ring-1 ring-line md:p-10">
       <div role="tablist" aria-label="Cualidades de la voz" className="flex flex-wrap">
         {QUALITIES.map((item, index) => (
           <button

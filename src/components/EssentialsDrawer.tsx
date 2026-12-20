@@ -41,14 +41,14 @@ export default function EssentialsDrawer({ colors, typefaces, logos, logoSvg }: 
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="esenciales"
-        className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 rounded-l-lg bg-rail px-2 py-4 text-[11px] font-medium tracking-[0.04em] text-ink shadow-lg ring-1 ring-line transition-colors hover:bg-panel lg:block"
+        className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 rounded-l-lg bg-panel px-2 py-4 text-[11px] font-medium tracking-[0.04em] text-ink shadow-lg ring-1 ring-line transition-colors hover:bg-panel lg:block"
         style={{ writingMode: "vertical-rl" }}
       >
         ESENCIALES
       </button>
 
       <div
-        className={`fixed inset-0 z-40 bg-ciruela/60 backdrop-blur-[2px] transition-opacity duration-500 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] transition-opacity duration-500 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={() => setOpen(false)}
         aria-hidden="true"
       />
@@ -105,7 +105,7 @@ export default function EssentialsDrawer({ colors, typefaces, logos, logoSvg }: 
                 aria-label={`Copiar ${color.name} ${color.hex}`}
               >
                 <span className="block h-14" style={{ background: color.hex }} />
-                <span className="flex items-center justify-between bg-ciruela px-2.5 py-2">
+                <span className="flex items-center justify-between bg-panel px-2.5 py-2">
                   <span>
                     <span className="block text-[12px] font-medium">{color.name}</span>
                     <span className="block text-[11px] text-ink-3 tabular-nums">
@@ -127,7 +127,7 @@ export default function EssentialsDrawer({ colors, typefaces, logos, logoSvg }: 
           <h2 className="mb-3 text-[14px] font-semibold">Tipografía</h2>
           <div className="space-y-2">
             {typefaces.map((face) => (
-              <div key={face.name} className="rounded-lg bg-ciruela p-4 ring-1 ring-line">
+              <div key={face.name} className="rounded-lg bg-panel p-4 ring-1 ring-line">
                 <p
                   className="text-[30px] leading-none"
                   style={{ fontFamily: face.name === "Newsreader" ? "var(--font-display)" : "var(--font-sans)" }}

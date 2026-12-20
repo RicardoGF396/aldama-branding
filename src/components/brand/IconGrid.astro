@@ -6,7 +6,7 @@ const lines = Array.from({ length: 17 }, (_, i) => i * 16);
 ---
 
 <div class="grid gap-3 md:grid-cols-2">
-  <figure class="relative flex aspect-[4/3] flex-col rounded-xl bg-rail ring-1 ring-line">
+  <figure class="relative flex aspect-[4/3] flex-col rounded-xl bg-panel ring-1 ring-line">
     <div class="relative m-auto aspect-square w-[58%]">
       <svg viewBox="0 0 256 256" class="absolute inset-0 size-full text-papel" aria-hidden="true">
         {lines.map((v) => <line x1={v} y1="0" x2={v} y2="256" stroke="currentColor" stroke-opacity={v % 64 === 0 ? 0.22 : 0.08} stroke-width="0.75" />)}

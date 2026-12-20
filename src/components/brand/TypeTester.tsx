@@ -19,7 +19,7 @@ export default function TypeTester() {
   const weight = config.weights[Math.min(weightIndex, config.weights.length - 1)];
 
   return (
-    <div className="rounded-xl bg-rail p-4 ring-1 ring-line md:p-6">
+    <div className="rounded-xl bg-panel p-4 ring-1 ring-line md:p-6">
       <div className="flex flex-col gap-2 md:flex-row md:items-center">
         <div role="radiogroup" aria-label="Familia" className="flex shrink-0 rounded-lg bg-papel/[0.06] p-1 ring-1 ring-line">
           {(Object.keys(FACES) as Face[]).map((name) => (
