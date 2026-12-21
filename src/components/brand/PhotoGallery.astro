@@ -1,0 +1,342 @@
+---
+/**
+ * Galería de fotografía, como Northmark: sin textos, la primera pieza a lo
+ * ancho y luego de dos en dos. Clic en cualquiera la abre en grande, con
+ * flechas, contador y miniaturas. Las fotos se optimizan en build; el video
+ * viene en blanco y negro y lleva el duotono de la marca solo con CSS.
+ */
+import { Image, getImage } from "astro:assets";
+import atardecer from "../../assets/fotografia/atardecer-mar.avif";
+import crepusculo from "../../assets/fotografia/crepusculo-textura.avif";
+import noche from "../../assets/fotografia/noche-luz.avif";
+import dunas from "../../assets/fotografia/paisaje-dunas.avif";
+import roca from "../../assets/fotografia/detalle-roca.avif";
+
+type Photo = { kind: "photo"; src: ImageMetadata; alt: string; wide?: boolean };
+type Video = { kind: "video"; alt: string; wide?: boolean };
+
+const VIDEO = {
+  poster: "/brand/fotos/sierra-luz.jpg",
+  webm: "/brand/fotos/sierra-luz.webm",
+  mp4: "/brand/fotos/sierra-luz.mp4",
+};
+
+const items: (Photo | Video)[] = [
+  { kind: "video", alt: "Luz que recorre la ladera de una sierra.", wide: true },
+  { kind: "photo", src: dunas, alt: "Dunas en penumbra con una sola cresta iluminada en brasa." },
+  { kind: "photo", src: atardecer, alt: "Surfistas a contraluz en el mar al atardecer, en tonos ámbar." },
+  { kind: "photo", src: crepusculo, alt: "Textura líquida y brillante en vino y rosa, muy de cerca." },
+  { kind: "photo", src: noche, alt: "Un cuarto en penumbra con un rectángulo de luz roja en la esquina." },
+  { kind: "photo", src: roca, alt: "Paredes de roca rojiza iluminadas por el sol, vistas desde abajo.", wide: true },
+];
+
+// Versión grande (visor) y miniatura de cada foto.
+const slides = await Promise.all(
+  items.map(async (item) => {
+    if (item.kind === "video") return { kind: "video", alt: item.alt, thumb: VIDEO.poster, ...VIDEO };
+    const big = await getImage({ src: item.src, width: Math.min(2000, item.src.width), format: "webp", quality: 82 });
+    const thumb = await getImage({ src: item.src, width: 240, format: "webp", quality: 70 });
+    return { kind: "photo", alt: item.alt, src: big.src, thumb: thumb.src };
+  }),
+);
+---
+
+<div class="grid grid-cols-1 gap-2 sm:grid-cols-2" data-gallery>
+  {
+    items.map((item, i) => (
+      <button
+        type="button"
+        class:list={[
+          "gallery-item group relative block overflow-hidden rounded-lg bg-ciruela",
+          item.wide ? "aspect-[16/9] sm:col-span-2 sm:aspect-[16/7]" : "aspect-[3/2]",
+          item.kind === "video" && "duotone",
+        ]}
+        data-index={i}
+        aria-label={`Ampliar: ${item.alt}`}
+      >
+        {item.kind === "video" ? (
+          <video
+            class="absolute inset-0 size-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster={VIDEO.poster}
+            aria-hidden="true"
+            data-motion-video
+          >
+            <source src={VIDEO.webm} type="video/webm" />
+            <source src={VIDEO.mp4} type="video/mp4" />
+          </video>
+        ) : (
+          <Image
+            src={item.src}
+            alt={item.alt}
+            widths={[480, 960, 1600]}
+            sizes={item.wide ? "(min-width: 1024px) 75vw, 100vw" : "(min-width: 1024px) 38vw, (min-width: 640px) 50vw, 100vw"}
+            format="webp"
+            quality={80}
+            class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+          />
+        )}
+      </button>
+    ))
+  }
+</div>
+
+<dialog class="lightbox" aria-label="Fotografía ampliada" data-lightbox>
+  <button type="button" class="lb-btn lb-close" aria-label="Cerrar" data-lb-close>
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+  </button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Anterior" data-lb-prev>
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  </button>
+  <button type="button" class="lb-btn lb-next" aria-label="Siguiente" data-lb-next>
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  </button>
+
+  <div class="lb-stage" data-lb-stage></div>
+  <p class="lb-count" aria-live="polite" data-lb-count></p>
+  <div class="lb-thumbs" data-lb-thumbs>
+    {
+      slides.map((s, i) => (
+        <button type="button" class="lb-thumb" data-index={i} aria-label={`Ver ${i + 1}: ${s.alt}`}>
+          <img src={s.thumb} alt="" loading="lazy" class={s.kind === "video" ? "grayscale" : ""} />
+        </button>
+      ))
+    }
+  </div>
+  <script type="application/json" data-lb-slides set:html={JSON.stringify(slides)} />
+</dialog>
+
+<style>
+  /* Duotono del video: multiply tiñe las luces de durazno; lighten sube los negros a ciruela. */
+  :global(.duotone)::before,
+  :global(.duotone)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  :global(.duotone)::before {
+    background: #ffc39a;
+    mix-blend-mode: multiply;
+  }
+  :global(.duotone)::after {
+    background: #2d0820;
+    mix-blend-mode: lighten;
+  }
+  .gallery-item {
+    cursor: zoom-in;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #141413;
+    color: var(--color-ink);
+  }
+  .lightbox[open] {
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    animation: lb-in 0.3s var(--ease-brand);
+  }
+  .lightbox::backdrop {
+    background: #141413;
+  }
+  @keyframes lb-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .lb-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 64px 80px 24px;
+  }
+  .lb-stage :global(img),
+  .lb-stage :global(.lb-video) {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0.5rem;
+    object-fit: contain;
+  }
+  .lb-stage :global(.lb-video) {
+    position: relative;
+    overflow: hidden;
+    width: min(100%, calc((100dvh - 230px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+  }
+  .lb-stage :global(.lb-video video) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lb-count {
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .lb-thumbs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px 16px 16px;
+    overflow-x: auto;
+  }
+  .lb-thumb {
+    height: 56px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    opacity: 0.55;
+    outline: 2px solid transparent;
+    outline-offset: 1px;
+    transition: opacity 0.2s;
+  }
+  .lb-thumb:hover {
+    opacity: 0.85;
+  }
+  .lb-thumb[aria-current="true"] {
+    opacity: 1;
+    outline-color: var(--color-ink);
+  }
+  .lb-thumb img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+  .lb-btn {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgb(250 249 245 / 0.08);
+    color: var(--color-ink);
+    transition: background 0.2s;
+  }
+  .lb-btn:hover {
+    background: rgb(250 249 245 / 0.16);
+  }
+  .lb-close {
+    top: 12px;
+    right: 12px;
+  }
+  .lb-prev,
+  .lb-next {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .lb-prev {
+    left: 16px;
+  }
+  .lb-next {
+    right: 16px;
+  }
+  @media (max-width: 640px) {
+    .lb-stage {
+      padding: 64px 12px 16px;
+    }
+    .lb-prev,
+    .lb-next {
+      top: auto;
+      bottom: 92px;
+      translate: none;
+    }
+  }
+</style>
+
+<script>
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    document.querySelectorAll<HTMLVideoElement>("[data-motion-video]").forEach((v) => {
+      v.removeAttribute("autoplay");
+      v.pause();
+    });
+  }
+
+  type Slide = { kind: "photo" | "video"; alt: string; src?: string; webm?: string; mp4?: string; poster?: string };
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox]");
+  const gallery = document.querySelector<HTMLElement>("[data-gallery]");
+  if (dialog && gallery) {
+    const slides: Slide[] = JSON.parse(dialog.querySelector("[data-lb-slides]")!.textContent || "[]");
+    const stage = dialog.querySelector<HTMLElement>("[data-lb-stage]")!;
+    const count = dialog.querySelector<HTMLElement>("[data-lb-count]")!;
+    const thumbs = [...dialog.querySelectorAll<HTMLButtonElement>(".lb-thumb")];
+    let index = 0;
+
+    const render = () => {
+      const s = slides[index];
+      stage.replaceChildren();
+      if (s.kind === "video") {
+        const wrap = document.createElement("div");
+        wrap.className = "lb-video duotone";
+        const video = document.createElement("video");
+        Object.assign(video, { muted: true, loop: true, playsInline: true, autoplay: !reduced, poster: s.poster ?? "" });
+        video.setAttribute("aria-label", s.alt);
+        for (const [src, type] of [[s.webm, "video/webm"], [s.mp4, "video/mp4"]] as const) {
+          if (!src) continue;
+          const source = document.createElement("source");
+          source.src = src;
+          source.type = type;
+          video.append(source);
+        }
+        wrap.append(video);
+        stage.append(wrap);
+      } else {
+        const img = document.createElement("img");
+        img.src = s.src!;
+        img.alt = s.alt;
+        stage.append(img);
+      }
+      count.textContent = `${index + 1} / ${slides.length}`;
+      thumbs.forEach((t, i) => t.setAttribute("aria-current", String(i === index)));
+      thumbs[index]?.scrollIntoView({ block: "nearest", inline: "center" });
+    };
+
+    const go = (i: number) => {
+      index = (i + slides.length) % slides.length;
+      render();
+    };
+    const open = (i: number) => {
+      go(i);
+      dialog.showModal();
+      document.documentElement.style.overflow = "hidden";
+    };
+
+    gallery.querySelectorAll<HTMLButtonElement>("[data-index]").forEach((b) =>
+      b.addEventListener("click", () => open(Number(b.dataset.index))),
+    );
+    thumbs.forEach((t) => t.addEventListener("click", () => go(Number(t.dataset.index))));
+    dialog.querySelector("[data-lb-prev]")!.addEventListener("click", () => go(index - 1));
+    dialog.querySelector("[data-lb-next]")!.addEventListener("click", () => go(index + 1));
+    dialog.querySelector("[data-lb-close]")!.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+      stage.replaceChildren();
+      document.documentElement.style.overflow = "";
+    });
+    // Clic fuera de la foto cierra.
+    stage.addEventListener("click", (e) => {
+      if (e.target === stage) dialog.close();
+    });
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(index + 1);
+      if (e.key === "ArrowLeft") go(index - 1);
+    });
+  }
+</script>
