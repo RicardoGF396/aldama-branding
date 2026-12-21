@@ -1,0 +1,74 @@
+---
+/**
+ * Firma de correo: la vista previa y el botón para copiarla lista para Gmail,
+ * Outlook o Apple Mail. El HTML usa tablas y estilos en línea porque es lo
+ * único que respetan todos los clientes de correo; Arial sustituye a Inter.
+ */
+import Logo from "./Logo.astro";
+import { brand } from "../../data/brand";
+
+const logoUrl = new URL("/brand/logo/aldama-logo-ciruela.png", Astro.site).href;
+const site = "aldama.agency";
+const signature = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#2D0820;font-size:13px;line-height:1.5">
+<tr><td style="padding-bottom:12px"><strong style="font-size:15px">Nombre Apellido</strong><br><span style="color:#6A1440">Puesto</span></td></tr>
+<tr><td style="padding-bottom:12px"><a href="mailto:${brand.contact}" style="color:#2D0820;text-decoration:none">${brand.contact}</a><br><a href="https://${site}" style="color:#2D0820;text-decoration:none">${site}</a> · León, Guanajuato</td></tr>
+<tr><td style="border-top:1px solid #E8DFD8;padding-top:12px"><img src="${logoUrl}" width="120" height="21" alt="Aldama" style="display:block;border:0"></td></tr>
+</table>`;
+---
+
+<div class="grid gap-3 md:grid-cols-[1fr_260px]">
+  <div class="rounded-xl bg-papel p-6 text-ciruela md:p-8">
+    <div class="border-b border-ciruela/10 pb-4 text-[13px] text-ciruela/60">
+      <p><span class="text-ciruela/40">Para:</span> cliente@empresa.com</p>
+      <p class="mt-1"><span class="text-ciruela/40">Asunto:</span> Propuesta para tu sitio</p>
+    </div>
+    <p class="mt-5 text-[14px]">Hola, Ana:</p>
+    <p class="mt-2 max-w-[44ch] text-[14px]">Te comparto la propuesta. Si te late, la vemos el jueves en una llamada de 30 minutos.</p>
+    <div class="mt-8 text-[13px] leading-normal">
+      <p class="text-[15px] font-semibold">Nombre Apellido</p>
+      <p class="text-vino">Puesto</p>
+      <p class="mt-3">{brand.contact}<br />{site} · León, Guanajuato</p>
+      <div class="mt-3 border-t border-ciruela/10 pt-3"><Logo class="h-[21px] w-auto" /></div>
+    </div>
+  </div>
+
+  <div class="flex flex-col justify-between rounded-xl bg-panel p-5 ring-1 ring-line">
+    <div class="text-[13px] text-ink-2">
+      <p class="font-medium text-ink">Cómo instalarla</p>
+      <ol class="mt-2 list-decimal space-y-1 pl-4">
+        <li>Copia la firma con el botón.</li>
+        <li>Pégala en la configuración de firma de tu correo.</li>
+        <li>Cambia nombre y puesto por los tuyos.</li>
+      </ol>
+    </div>
+    <button
+      type="button"
+      class="mt-5 h-10 rounded-lg bg-papel text-[13px] font-medium text-rail transition-opacity hover:opacity-90"
+      data-copy-signature
+    >
+      Copiar firma
+    </button>
+    <template data-signature set:html={signature} />
+  </div>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-copy-signature]");
+  const html = document.querySelector<HTMLTemplateElement>("[data-signature]")?.innerHTML ?? "";
+  button?.addEventListener("click", async () => {
+    try {
+      // Como HTML, para que el correo la pegue con formato.
+      const text = html.replace(/<br>/g, "\n").replace(/<[^>]+>/g, "").trim();
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([text], { type: "text/plain" }),
+        }),
+      ]);
+      button.textContent = "Copiada";
+    } catch {
+      button.textContent = "No se pudo copiar";
+    }
+    setTimeout(() => (button.textContent = "Copiar firma"), 1600);
+  });
+</script>

@@ -1,0 +1,93 @@
+---
+title: Movimiento
+intro: Calmado y preciso, como la luz que cambia en la tarde.
+order: 6
+---
+
+import Points from "../../components/brand/Points.astro";
+import MotionCurves from "../../components/brand/MotionCurves.astro";
+import MotionDurations from "../../components/brand/MotionDurations.astro";
+import MotionDither from "../../components/brand/MotionDither.astro";
+import Rules from "../../components/brand/Rules.astro";
+
+Aldama se mueve como la luz: despacio, sin saltos y siempre hacia un lugar. El
+movimiento explica qué pasó (qué se abrió, qué cambió, qué sigue) y nunca está
+solo para adornar. Si quitarlo no hace que algo se entienda peor, sobra.
+
+## Principios
+
+<Points
+  items={[
+    {
+      title: "Suave, nunca rebota",
+      body: "Todo arranca rápido y se asienta despacio. Nada de rebotes, sacudidas ni efectos de resorte.",
+    },
+    {
+      title: "Con propósito",
+      body: "Cada movimiento responde a algo que hizo la persona o anuncia algo que cambió. Si no explica nada, no va.",
+    },
+    {
+      title: "Breve en la interfaz, lento en la marca",
+      body: "Botones y menús responden en milisegundos. El dither y los fondos se mueven tan lento que casi no se nota.",
+    },
+    {
+      title: "Se mueve la luz, no las cosas",
+      body: "En piezas de marca anima el color, la luz y el dither. El logotipo y el texto se quedan quietos una vez que llegan.",
+    },
+  ]}
+/>
+
+## Curvas
+
+Tres curvas y nada más. La primera resuelve casi todo.
+
+<MotionCurves />
+
+## Duraciones
+
+Cuatro tiempos. Entre más grande es lo que se mueve, más tiempo le toca, pero
+nada pasa de 1.2 segundos.
+
+<MotionDurations />
+
+## Dither
+
+El dither de la marca respira: avanza a unos 10 cuadros por segundo y tarda más de
+un minuto en cambiar de forma. Se pausa cuando sale de la pantalla y se queda quieto
+si la persona pidió menos movimiento en su sistema.
+
+<MotionDither />
+
+## Accesibilidad
+
+- Respeta siempre la opción de **reducir movimiento** del sistema: el dither se
+  queda en su primer cuadro y las transiciones pasan al instante.
+- Nada parpadea más de tres veces por segundo.
+- Ningún contenido depende de una animación para entenderse.
+
+## Sí y no
+
+<Rules
+  items={[
+    {
+      label: "Curva",
+      do: "Salida suave: arranca rápido y llega despacio.",
+      dont: "Rebotes, resortes o sacudidas.",
+    },
+    {
+      label: "Tiempo",
+      do: "Entre 150 ms y 1.2 s según el tamaño de lo que se mueve.",
+      dont: "Animaciones de varios segundos que hacen esperar.",
+    },
+    {
+      label: "Logotipo",
+      do: "El logotipo aparece con un fundido y se queda quieto.",
+      dont: "Girarlo, rebotarlo o armarlo letra por letra.",
+    },
+    {
+      label: "Dither",
+      do: "Un movimiento lento y continuo, casi imperceptible.",
+      dont: "Dither que parpadea o cambia de golpe.",
+    },
+  ]}
+/>

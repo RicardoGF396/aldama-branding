@@ -1,0 +1,75 @@
+---
+title: Aplicaciones
+intro: Cómo se ve la marca en lo que hacemos todos los días.
+order: 9
+---
+
+import AppSocial from "../../components/brand/AppSocial.astro";
+import AppIcons from "../../components/brand/AppIcons.astro";
+import EmailSignature from "../../components/brand/EmailSignature.astro";
+import AppSlides from "../../components/brand/AppSlides.astro";
+import AppCard from "../../components/brand/AppCard.astro";
+import Rules from "../../components/brand/Rules.astro";
+
+Aquí se juntan todas las reglas en piezas reales: redes, presentaciones, correo e
+impresos. Úsalas como punto de partida y cambia solo el texto y la imagen.
+
+## Redes sociales
+
+Un post cuadrado sobre dither, uno vertical en papel y una historia. El titular en
+Newsreader, el isotipo arriba y el logotipo siempre en su bloque sólido.
+
+<AppSocial />
+
+## Íconos y avatar
+
+El isotipo en papel sobre ciruela, con margen de sobra para que respire en
+cualquier tamaño.
+
+<AppIcons />
+
+## Firma de correo
+
+Igual para todo el equipo. Cópiala con el botón y pégala en tu correo.
+
+<EmailSignature />
+
+## Presentaciones
+
+Portada sobre dither, contenido en papel y cierre en ciruela. Una idea por
+diapositiva.
+
+<AppSlides />
+
+## Impresos
+
+La tarjeta de presentación: el logotipo solo al frente y los datos atrás.
+
+<AppCard />
+
+## Sí y no
+
+<Rules
+  items={[
+    {
+      label: "Redes",
+      do: "Un titular corto y una sola imagen o dither por pieza.",
+      dont: "Varios textos, stickers o fondos distintos en un mismo post.",
+    },
+    {
+      label: "Avatar",
+      do: "Isotipo en papel sobre un círculo ciruela.",
+      dont: "El logotipo completo apretado en el círculo.",
+    },
+    {
+      label: "Correo",
+      do: "La firma igual para todo el equipo, sin adornos.",
+      dont: "Frases motivacionales, íconos de redes de colores o banners.",
+    },
+    {
+      label: "Presentaciones",
+      do: "Una idea por diapositiva, con mucho espacio.",
+      dont: "Diapositivas llenas de viñetas y texto pequeño.",
+    },
+  ]}
+/>

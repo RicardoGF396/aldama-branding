@@ -18,7 +18,7 @@ const crc32 = (bytes: Uint8Array) => {
   return (c ^ 0xffffffff) >>> 0;
 };
 
-export const zip = (files: { name: string; content: string }[]) => {
+export const zip = (files: { name: string; content: string | Uint8Array }[]) => {
   const encoder = new TextEncoder();
   const chunks: Uint8Array[] = [];
   const central: Uint8Array[] = [];
@@ -26,7 +26,7 @@ export const zip = (files: { name: string; content: string }[]) => {
 
   for (const file of files) {
     const name = encoder.encode(file.name);
-    const data = encoder.encode(file.content);
+    const data = typeof file.content === "string" ? encoder.encode(file.content) : file.content;
     const crc = crc32(data);
 
     const local = new DataView(new ArrayBuffer(30));

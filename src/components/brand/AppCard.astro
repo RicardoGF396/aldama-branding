@@ -1,0 +1,20 @@
+---
+/** Tarjeta de presentación, 85 × 55 mm: frente en ciruela, vuelta en papel. */
+import Logo from "./Logo.astro";
+---
+
+<div class="grid gap-3 sm:grid-cols-2">
+  <div class="mock grid aspect-[85/55] place-items-center bg-ciruela text-papel shadow-xl">
+    <Logo class="h-auto w-[52cqw]" />
+  </div>
+  <div class="mock flex aspect-[85/55] flex-col justify-between bg-papel p-[7cqw] text-ciruela shadow-xl">
+    <div>
+      <p class="text-[5.4cqw] font-semibold">Nombre Apellido</p>
+      <p class="text-[4cqw] text-vino">Puesto</p>
+    </div>
+    <div class="flex items-end justify-between">
+      <p class="text-[3.6cqw] leading-relaxed">hola@aldama.agency<br />aldama.agency<br />León, Guanajuato</p>
+      <Logo variant="isotipo" class="h-auto w-[9cqw]" />
+    </div>
+  </div>
+</div>

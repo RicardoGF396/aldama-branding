@@ -12,7 +12,7 @@ export const brand = {
   description:
     "Aldama es una agencia de diseño y desarrollo de software en León, Guanajuato. Creamos soluciones a la medida donde hasta el más pequeño pixel cuenta, y medimos e iteramos para ofrecer la mejor calidad posible.",
   updated: "2026-12-18",
-  contact: "hola@aldama.agency", // TODO(aldama): confirmar correo real
+  contact: "hola@aldama.agency",
 } as const;
 
 export type Color = {

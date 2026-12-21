@@ -1,0 +1,17 @@
+---
+/** El dither vivo, a lo ancho, para ver a qué velocidad respira. */
+import DitherCanvas from "../DitherCanvas.tsx";
+import { RAMP } from "../../lib/dither";
+---
+
+<div class="grid gap-2 sm:grid-cols-2">
+  <div class="relative aspect-[16/9] overflow-hidden rounded-lg bg-ciruela ring-1 ring-line sm:col-span-2 sm:aspect-[16/7]">
+    <DitherCanvas client:visible seed="movimiento-bruma" calmCorner={false} ramp={RAMP} pattern="bruma" />
+  </div>
+  <div class="relative aspect-[3/2] overflow-hidden rounded-lg bg-ciruela ring-1 ring-line">
+    <DitherCanvas client:visible seed="movimiento-ondas" calmCorner={false} ramp={["#2D0820", "#FF8FB5"]} pattern="ondas" />
+  </div>
+  <div class="relative aspect-[3/2] overflow-hidden rounded-lg bg-ciruela ring-1 ring-line">
+    <DitherCanvas client:visible seed="movimiento-anillos" calmCorner={false} ramp={["#6A1440", "#FF5533"]} pattern="anillos" />
+  </div>
+</div>

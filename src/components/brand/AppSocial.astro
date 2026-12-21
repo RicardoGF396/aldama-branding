@@ -1,0 +1,35 @@
+---
+/** Redes: un post cuadrado, uno vertical y una historia, con las reglas de Layout. */
+import DitherCanvas from "../DitherCanvas.tsx";
+import Logo from "./Logo.astro";
+---
+
+<div class="grid items-end gap-3 sm:grid-cols-3">
+  <div class="mock aspect-square bg-ciruela">
+    <div class="absolute inset-0">
+      <DitherCanvas client:visible seed="app-post" calmCorner={false} still ramp={["#2D0820", "#6A1440", "#FF5533", "#FFC39A"]} pattern="horizonte" />
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+    <Logo variant="isotipo" class="absolute top-[7cqmin] left-[7cqmin] h-auto w-[10cqmin] text-papel" />
+    <p class="absolute right-[7cqmin] bottom-[7cqmin] left-[7cqmin] font-display text-[11cqmin] leading-[1.02] font-medium tracking-[-0.02em] text-papel">Lanzamos tu tienda en seis semanas.</p>
+  </div>
+
+  <div class="mock flex aspect-[4/5] flex-col justify-between bg-papel p-[7cqmin] text-ciruela">
+    <Logo variant="isotipo" class="h-auto w-[10cqmin]" />
+    <div>
+      <p class="text-[3.6cqmin] font-medium tracking-[0.06em] uppercase opacity-70">Caso · Café Bajío</p>
+      <p class="mt-[3cqmin] font-display text-[10cqmin] leading-[1.02] font-medium tracking-[-0.02em]">Ventas en línea +38% en tres meses.</p>
+    </div>
+  </div>
+
+  <div class="mock aspect-[9/16] bg-ciruela">
+    <div class="absolute inset-x-0 top-0 h-[58%]">
+      <DitherCanvas client:visible seed="app-historia" calmCorner={false} still ramp={["#2D0820", "#FF8FB5"]} pattern="ondas" />
+    </div>
+    <div class="absolute inset-x-[8cqw] bottom-[8cqw] text-papel">
+      <p class="font-display text-[11cqw] leading-[1.02] font-medium tracking-[-0.02em]">¿Tu sitio carga lento?</p>
+      <p class="mt-[4cqw] text-[4.4cqw] opacity-75">Te decimos por qué, gratis.</p>
+      <Logo class="mt-[10cqw] h-auto w-[42cqw]" />
+    </div>
+  </div>
+</div>

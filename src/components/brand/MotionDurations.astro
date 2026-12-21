@@ -1,0 +1,65 @@
+---
+/**
+ * Las cuatro duraciones. Cada barra se llena en su tiempo real; se repiten
+ * juntas cada pocos segundos mientras están en pantalla.
+ */
+const durations = [
+  { name: "Micro", ms: 150, use: "Hover, foco y el clic de un botón." },
+  { name: "Corto", ms: 300, use: "Menús, acordeones y avisos que aparecen." },
+  { name: "Medio", ms: 500, use: "Paneles laterales, cambios de vista y fundidos." },
+  { name: "Largo", ms: 1200, use: "Títulos de página y entradas grandes. Nunca más que esto." },
+];
+---
+
+<div class="rounded-xl bg-panel ring-1 ring-line" data-durations>
+  {
+    durations.map((d) => (
+      <div class="grid gap-3 border-b border-line p-5 last:border-b-0 md:grid-cols-[220px_1fr] md:items-center md:gap-8 md:p-6">
+        <div>
+          <p class="flex items-baseline gap-3">
+            <span class="text-[15px] font-medium text-ink">{d.name}</span>
+            <span class="font-mono text-[12px] text-ink-3 tabular-nums">{d.ms} ms</span>
+          </p>
+          <p class="mt-1 text-[13px] text-ink-2">{d.use}</p>
+        </div>
+        <div class="h-2 overflow-hidden rounded-full bg-papel/[0.08]">
+          <div class="duration-bar h-full origin-left rounded-full bg-rosa" style={`--d:${d.ms}ms`} />
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .duration-bar {
+    transform: scaleX(0);
+  }
+  [data-durations].is-playing .duration-bar {
+    transform: scaleX(1);
+    transition: transform var(--d) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .duration-bar {
+      transform: scaleX(1);
+    }
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-durations]");
+  if (box && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let timer = 0;
+    const play = () => {
+      box.classList.remove("is-playing");
+      void box.offsetWidth; // reinicia la transición
+      box.classList.add("is-playing");
+    };
+    new IntersectionObserver(([entry]) => {
+      window.clearInterval(timer);
+      if (entry.isIntersecting) {
+        play();
+        timer = window.setInterval(play, 2600);
+      }
+    }).observe(box);
+  }
+</script>

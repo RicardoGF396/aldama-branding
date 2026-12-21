@@ -325,3 +325,12 @@
 .dither-fade { opacity: 0; transition: opacity 0.5s var(--ease-brand); }
 .dither-fade[data-ready] { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .dither-fade { transition: none; } }
+
+/* Maquetas de Aplicaciones: el texto se mide contra el tamaño de la pieza. */
+.mock {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}

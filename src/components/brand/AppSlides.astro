@@ -1,0 +1,37 @@
+---
+/** Presentaciones: portada, contenido y cierre en 16:9. */
+import DitherCanvas from "../DitherCanvas.tsx";
+import Logo from "./Logo.astro";
+---
+
+<div class="grid gap-2 sm:grid-cols-2">
+  <div class="mock aspect-video bg-ciruela sm:col-span-2">
+    <div class="absolute inset-0">
+      <DitherCanvas client:visible seed="app-portada" calmCorner={false} still ramp={["#2D0820", "#6A1440", "#FF8FB5", "#FFC39A"]} pattern="bruma" />
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+    <Logo variant="isotipo" class="absolute top-[6cqmin] left-[6cqmin] h-auto w-[7cqmin] text-papel" />
+    <p class="absolute top-[6cqmin] right-[6cqmin] text-[2.6cqmin] text-papel/80">Propuesta · Café Bajío · 2027</p>
+    <p class="absolute bottom-[6cqmin] left-[6cqmin] max-w-[70%] font-display text-[11cqmin] leading-[1.02] font-medium tracking-[-0.02em] text-papel">Una tienda que se siente como el café.</p>
+  </div>
+
+  <div class="mock flex aspect-video flex-col justify-between bg-papel p-[6cqmin] text-ciruela">
+    <div class="flex items-start justify-between">
+      <p class="font-display text-[8cqmin] leading-[1.05] font-medium tracking-[-0.02em]">Qué vamos a hacer</p>
+      <span class="text-[3cqmin] tabular-nums opacity-60">02</span>
+    </div>
+    <ol class="grid gap-[2.4cqmin] text-[3.8cqmin]">
+      <li class="flex gap-[3cqmin] border-t border-ciruela/15 pt-[2cqmin]"><span class="opacity-50">01</span>Tienda en línea con pagos</li>
+      <li class="flex gap-[3cqmin] border-t border-ciruela/15 pt-[2cqmin]"><span class="opacity-50">02</span>Suscripción mensual</li>
+      <li class="flex gap-[3cqmin] border-t border-ciruela/15 pt-[2cqmin]"><span class="opacity-50">03</span>Medición y mejoras cada mes</li>
+    </ol>
+  </div>
+
+  <div class="mock grid aspect-video place-items-center bg-ciruela text-papel">
+    <div class="flex flex-col items-center gap-[5cqmin]">
+      <p class="font-display text-[8cqmin] leading-none font-medium tracking-[-0.02em]">Gracias.</p>
+      <Logo class="h-auto w-[38cqmin]" />
+      <p class="text-[3cqmin] opacity-70">hola@aldama.agency</p>
+    </div>
+  </div>
+</div>

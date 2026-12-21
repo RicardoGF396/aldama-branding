@@ -1,0 +1,43 @@
+---
+/** Ícono de app, avatar y favicon: siempre el isotipo en papel sobre ciruela. */
+import Logo from "./Logo.astro";
+const sizes = [
+  { px: 96, radius: 22, label: "App · 1024 px" },
+  { px: 64, radius: 15, label: "Escritorio · 512 px" },
+  { px: 40, radius: 9, label: "Ícono chico · 180 px" },
+];
+---
+
+<div class="grid gap-3 md:grid-cols-3">
+  <div class="flex min-h-[220px] items-end justify-center gap-6 rounded-xl bg-panel p-6 ring-1 ring-line md:col-span-2">
+    {
+      sizes.map((s) => (
+        <figure class="flex flex-col items-center">
+          <div class="grid place-items-center bg-ciruela shadow-lg ring-1 ring-papel/10" style={`width:${s.px}px;height:${s.px}px;border-radius:${s.radius}px`}>
+            <div style={`width:${s.px * 0.5}px`}><Logo variant="isotipo" class="h-auto w-full text-papel" /></div>
+          </div>
+          <figcaption class="mt-3 text-[11px] text-ink-3">{s.label}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+
+  <div class="grid gap-3">
+    <div class="flex items-center gap-4 rounded-xl bg-panel p-5 ring-1 ring-line">
+      <div class="grid size-14 shrink-0 place-items-center rounded-full bg-ciruela">
+        <Logo variant="isotipo" class="h-auto w-[26px] text-papel" />
+      </div>
+      <div class="min-w-0">
+        <p class="text-[14px] font-medium text-ink">aldama.agency</p>
+        <p class="text-[12px] text-ink-3">Avatar en redes: círculo ciruela</p>
+      </div>
+    </div>
+    <div class="rounded-xl bg-panel p-5 ring-1 ring-line">
+      <div class="flex w-fit max-w-full items-center gap-2 rounded-t-lg bg-canvas px-3 py-2">
+        <span class="grid size-4 place-items-center rounded-[3px] bg-ciruela"><Logo variant="isotipo" class="h-auto w-[9px] text-papel" /></span>
+        <span class="truncate text-[12px] text-ink-2">Aldama Agency</span>
+      </div>
+      <p class="mt-3 text-[12px] text-ink-3">Favicon: el isotipo con su fondo, para que se vea en pestañas claras y oscuras.</p>
+    </div>
+  </div>
+</div>
