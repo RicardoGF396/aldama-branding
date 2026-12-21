@@ -3,6 +3,7 @@ import DitherCanvas from "./DitherCanvas.tsx";
 import Logo from "./brand/Logo.astro";
 import { brand } from "../data/brand";
 import { ditherPoster } from "../lib/dither-poster";
+import { heroFor } from "../data/heroes";
 
 interface Props {
   title: string;
@@ -14,7 +15,8 @@ interface Props {
 const { title, slug, cover = false } = Astro.props;
 // Primer cuadro ya dibujado: el banner se ve completo desde el primer pintado,
 // antes de que cargue el canvas animado.
-const poster = ditherPoster(slug);
+const style = heroFor(slug);
+const poster = ditherPoster(slug, style);
 ---
 
 <header
@@ -23,8 +25,8 @@ const poster = ditherPoster(slug);
     cover ? "h-[100svh] min-h-[560px]" : "h-[52svh] min-h-[380px]",
   ]}
 >
-  <div class="hero-poster absolute inset-0 -z-10" style={`background-image:url(${poster})`}>
-    <DitherCanvas client:load seed={slug} calmCorner={false} className="dither-fade" />
+  <div class="hero-poster absolute inset-0 -z-10" style={`--hero-bg:${style.ramp[0]};background-image:url(${poster})`}>
+    <DitherCanvas client:load seed={slug} calmCorner={false} ramp={style.ramp} pattern={style.pattern} className="dither-fade" />
     {/* Overlay oscuro: baja todo un poco y más donde va el titular, para que contraste. */}
     <div class="hero-overlay absolute inset-0" aria-hidden="true"></div>
   </div>
@@ -45,14 +47,14 @@ const poster = ditherPoster(slug);
 
 <style>
   .hero-poster {
-    background-color: var(--color-ciruela);
+    background-color: var(--hero-bg);
     background-repeat: no-repeat;
     background-position: left top;
     background-size: auto 100%;
     image-rendering: pixelated;
   }
   .hero-title {
-    font-size: clamp(56px, 12.5cqw, 184px);
+    font-size: clamp(44px, 9cqw, 128px);
     /* Nivel Display del manual: Newsreader Medium, -2% */
     line-height: 1;
     letter-spacing: -0.02em;

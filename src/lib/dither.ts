@@ -81,6 +81,84 @@ export const field = (u: number, v: number, t: number, k: FieldParams) => {
   return Math.min(1, Math.max(0, 0.5 + 0.5 * n + k.bias));
 };
 
+export type Pattern = (u: number, v: number, t: number, k: FieldParams) => number;
+
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+const smooth = (a: number, b: number, x: number) => {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * Patrones del dither. Todos devuelven un valor en [0, 1] y se anclan a la
+ * altura (u va de 0 a la proporción del formato), así el dibujo no se
+ * deforma al cambiar de tamaño.
+ */
+export const patterns = {
+  /** Manchas suaves, como bruma o montañas vistas de lejos. */
+  bruma: field,
+  /** Bandas horizontales que ondulan. */
+  ondas: (u, v, t, k) => {
+    const w =
+      v +
+      0.12 * Math.sin(u * k.f[0] * 2.2 + k.p[0] + t * 0.7) +
+      0.05 * Math.sin(u * k.f[2] * 5.3 - t * 0.4 + k.p[2]);
+    const n = Math.sin(w * k.f[1] * 8 + k.p[1] + t * 0.5) * 0.75 + Math.sin(u * k.f[3] * 1.7 - t * 0.3) * 0.25;
+    return clamp01(0.5 + 0.5 * n + k.bias);
+  },
+  /** Anillos que salen de un punto a la derecha. */
+  anillos: (u, v, t, k) => {
+    const dx = u - (1.1 + (k.p[0] % 1) * 0.5);
+    const dy = v - (0.35 + (k.p[1] % 1) * 0.3);
+    const d = Math.hypot(dx, dy) + 0.05 * Math.sin(Math.atan2(dy, dx) * 4 + k.p[2] + t * 0.5);
+    const n = Math.sin(d * k.f[0] * 9 - t * 1.1 + k.p[3]) * 0.8 + Math.sin(d * 3 - t * 0.4) * 0.2;
+    return clamp01(0.5 + 0.5 * n + k.bias);
+  },
+  /** Franjas en diagonal con una curva lenta. */
+  diagonal: (u, v, t, k) => {
+    const s = u * 0.9 + v * 0.75 + 0.18 * Math.sin(v * k.f[0] * 3 + u * 0.8 + t * 0.6 + k.p[0]);
+    const n = Math.sin(s * k.f[1] * 6.5 + t * 0.45 + k.p[1]) * 0.8 + Math.sin((u - v) * k.f[2] * 2 - t * 0.3) * 0.2;
+    return clamp01(0.5 + 0.5 * n + k.bias);
+  },
+  /** Capas de cerros con el cielo encendido en el horizonte. */
+  horizonte: (u, v, t, k) => {
+    let ground = 0;
+    let first = 1;
+    for (let i = 0; i < 4; i++) {
+      const ridge =
+        0.34 + i * 0.16 +
+        0.07 * Math.sin(u * k.f[i] * 2.4 + k.p[i] + t * 0.15 * (i + 1)) +
+        0.03 * Math.sin(u * k.f[(i + 1) % 4] * 6.1 + k.p[(i + 2) % 4]);
+      if (i === 0) first = ridge;
+      if (v > ridge) ground = i + 1;
+    }
+    if (ground === 0) {
+      // Cielo: oscuro arriba, más luz cerca del horizonte.
+      const glow = smooth(0, first, v);
+      return clamp01(0.15 + 0.8 * glow + 0.08 * Math.sin(u * 3 + t * 0.3));
+    }
+    return clamp01(0.78 - ground * 0.17 + 0.06 * Math.sin(u * k.f[2] * 9 + v * 7 + t * 0.4));
+  },
+  /** Remolino que gira alrededor de un punto. */
+  remolino: (u, v, t, k) => {
+    const dx = u - (0.9 + (k.p[2] % 1) * 0.6);
+    const dy = v - 0.5;
+    const d = Math.hypot(dx, dy);
+    const a = Math.atan2(dy, dx);
+    const n = Math.sin(a * 3 + d * k.f[0] * 7 - t * 0.8 + k.p[0]) * 0.7 + Math.sin(d * k.f[1] * 3 + t * 0.3) * 0.3;
+    return clamp01(0.5 + 0.5 * n * (0.4 + smooth(0, 0.6, d)) + k.bias);
+  },
+  /** Cuadrícula suave, como un tablero que respira. */
+  rejilla: (u, v, t, k) => {
+    const n =
+      Math.sin(u * k.f[0] * 5 + t * 0.5 + k.p[0]) * Math.sin(v * k.f[1] * 5 - t * 0.4 + k.p[1]) * 0.75 +
+      Math.sin((u + v) * k.f[2] * 1.6 + t * 0.3) * 0.25;
+    return clamp01(0.5 + 0.5 * n + k.bias);
+  },
+} satisfies Record<string, Pattern>;
+
+export type PatternName = keyof typeof patterns;
+
 /**
  * Pinta el campo en un ImageData de `cols × rows` pixeles de marca.
  * `mask(u, v)` en [0, 1] apaga el dibujo hacia ciruela sólido: así el texto
@@ -94,6 +172,7 @@ export const paint = (
   params: FieldParams,
   ramp: string[] = RAMP,
   mask?: (u: number, v: number) => number,
+  pattern: Pattern = field,
 ) => {
   const colors = ramp.map(hexToRgb);
   const steps = colors.length - 1;
@@ -105,7 +184,7 @@ export const paint = (
     for (let x = 0; x < cols; x++) {
       const u = (x / cols) * aspect;
       // Curva hacia lo oscuro: ciruela y vino dominan, durazno es el brillo.
-      let value = Math.pow(field(u, v, t, params), 1.55);
+      let value = Math.pow(pattern(u, v, t, params), 1.55);
       if (mask) value *= mask(x / cols, v);
       const scaled = value * steps;
       const base = Math.floor(scaled);

@@ -8,6 +8,7 @@ import { getCollection } from "astro:content";
 import DitherCanvas from "../../components/DitherCanvas.tsx";
 import Logo from "../../components/brand/Logo.astro";
 import { brand } from "../../data/brand";
+import { heroFor } from "../../data/heroes";
 import "../../styles/global.css";
 
 export async function getStaticPaths() {
@@ -23,6 +24,7 @@ export async function getStaticPaths() {
 }
 
 const { title, seed, number } = Astro.props;
+const style = heroFor(seed);
 ---
 
 <!doctype html>
@@ -39,7 +41,7 @@ const { title, seed, number } = Astro.props;
   <body>
     <div class="relative h-[630px] w-[1200px] overflow-hidden">
       <div class="absolute inset-0 z-0">
-        <DitherCanvas client:load seed={seed} calmCorner={false} still />
+        <DitherCanvas client:load seed={seed} calmCorner={false} still ramp={style.ramp} pattern={style.pattern} />
         <div class="hero-overlay absolute inset-0"></div>
       </div>
       <div class="absolute inset-x-16 top-14 z-10 flex items-start justify-between">

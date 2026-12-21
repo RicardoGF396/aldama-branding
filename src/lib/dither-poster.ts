@@ -4,7 +4,7 @@
  * carga el canvas animado. Solo corre en el servidor (usa node:zlib).
  */
 import { deflateSync } from "node:zlib";
-import { RAMP, fieldParams, hashString, paint } from "./dither";
+import { RAMP, fieldParams, hashString, paint, patterns, type PatternName } from "./dither";
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -35,9 +35,14 @@ export const firstFrameTime = (seed: string) => ((hashString(seed) % 10000) / 10
  * póster ancho alineado a la izquierda coincide con el canvas en cualquier
  * proporción) y lo devuelve como data URI.
  */
-export const ditherPoster = (seed: string, cols = 400, rows = 100, ramp: string[] = RAMP) => {
+export const ditherPoster = (
+  seed: string,
+  { ramp = RAMP, pattern = "bruma" }: { ramp?: string[]; pattern?: PatternName } = {},
+  cols = 400,
+  rows = 100,
+) => {
   const data = new Uint8ClampedArray(cols * rows * 4);
-  paint({ data, width: cols, height: rows } as ImageData, cols, rows, firstFrameTime(seed), fieldParams(hashString(seed)), ramp);
+  paint({ data, width: cols, height: rows } as ImageData, cols, rows, firstFrameTime(seed), fieldParams(hashString(seed)), ramp, undefined, patterns[pattern]);
 
   const rgb = ramp.map((hex) => parseInt(hex.slice(1), 16));
   const raw = new Uint8Array(rows * (cols + 1));

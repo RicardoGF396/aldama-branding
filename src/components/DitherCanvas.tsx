@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { RAMP, fieldParams, hashString, paint, pixelSizeFor } from "../lib/dither";
+import { RAMP, fieldParams, hashString, paint, patterns, pixelSizeFor, type PatternName } from "../lib/dither";
 
 type Props = {
   /** Semilla: cada página tiene su propio dibujo, siempre el mismo. */
@@ -9,6 +9,8 @@ type Props = {
   ramp?: string[];
   /** Sin movimiento: para muestras pequeñas. */
   still?: boolean;
+  /** Dibujo del dither: bruma, ondas, anillos… */
+  pattern?: PatternName;
   className?: string;
 };
 
@@ -26,6 +28,7 @@ export default function DitherCanvas({
   calmCorner = true,
   ramp = RAMP,
   still = false,
+  pattern = "bruma",
   className,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -74,7 +77,7 @@ export default function DitherCanvas({
     const draw = (now: number) => {
       if (!image) return;
       const t = ((now - start) / 1000) * 0.08;
-      paint(image, cols, rows, t, params, ramp, mask);
+      paint(image, cols, rows, t, params, ramp, mask, patterns[pattern]);
       ctx.putImageData(image, 0, 0);
       canvas.dataset.ready = "";
     };
@@ -99,7 +102,7 @@ export default function DitherCanvas({
       ro.disconnect();
       io.disconnect();
     };
-  }, [seed, calmCorner, ramp, still]);
+  }, [seed, calmCorner, ramp, still, pattern]);
 
   return (
     <canvas
